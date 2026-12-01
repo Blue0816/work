@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FBA-GST4 Sprint Carousel</title>
+  <style>
+    :root {
+      --bg: #08121d;
+      --panel: rgba(12, 26, 41, 0.82);
+      --panel-soft: rgba(18, 37, 56, 0.68);
+      --line: rgba(121, 181, 255, 0.18);
+      --text: #eef6ff;
+      --muted: #9bb7d2;
+      --accent: #4cc2ff;
+      --accent-2: #7f7bff;
+      --good: #4de0a8;
+      --warn: #ffbf5f;
+      --bad: #ff6c7a;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(76, 194, 255, 0.2), transparent 30%),
+        radial-gradient(circle at top right, rgba(127, 123, 255, 0.22), transparent 30%),
+        linear-gradient(135deg, #05101a 0%, #08121d 35%, #0b1624 100%);
+      color: var(--text);
+    }
+
+    body {
+      letter-spacing: 0;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 18px 18px 16px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+    }
+
+    .topbar,
+    .footerbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(76, 194, 255, 0.88), rgba(127, 123, 255, 0.92));
+      display: grid;
+      place-items: center;
+      color: #02111b;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-size: clamp(24px, 2.4vw, 38px);
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      font-size: 18px;
+    }
+
+    .viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+      box-shadow: var(--shadow);
+      perspective: 1800px;
+    }
+
+    .pages {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+      grid-template-rows: auto 1fr;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: center center;
+      transition: opacity 680ms ease, transform 680ms ease, filter 680ms ease;
+      filter: blur(14px);
+      overflow: hidden;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+      filter: none;
+      z-index: 3;
+    }
+
+    .page.enter-1 { transform: translateZ(-280px) rotateY(32deg); }
+    .page.enter-2 { transform: translateY(14%) rotateX(-26deg); }
+    .page.enter-3 { transform: translateX(14%) rotateY(-22deg); }
+    .page.enter-4 { transform: scale(0.82) rotateY(-28deg); }
+    .page.enter-5 { transform: rotateX(32deg) translateZ(-220px); }
+    .page.enter-6 { transform: scale(1.12) rotateY(18deg); }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+      min-width: 0;
+    }
+
+    .page-title {
+      font-size: clamp(28px, 2.8vw, 42px);
+      line-height: 1.05;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .page-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.3;
+      margin-top: 6px;
+    }
+
+    .page-stamp {
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .panel-grid {
+      min-height: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .overview-grid {
+      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .delivery-grid,
+    .forecast-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .okr-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: minmax(96px, 1fr);
+    }
+
+    .card {
+      min-height: 0;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card.soft {
+      background: var(--panel-soft);
+    }
+
+    .card h3,
+    .card h4,
+    .card p {
+      margin: 0;
+    }
+
+    .card-title {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .big-metric {
+      font-size: clamp(32px, 3.3vw, 60px);
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .metric-note {
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    .dot.good { background: var(--good); }
+    .dot.warn { background: var(--warn); }
+    .dot.bad { background: var(--bad); }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-cell {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .stat-value {
+      font-size: clamp(18px, 1.7vw, 28px);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .chart-wrap {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-height: 0;
+      gap: 8px;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-line {
+      width: 22px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .item-list {
+      display: grid;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .mini-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      min-height: 0;
+    }
+
+    .mini-item strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .mini-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .okr-card {
+      grid-column: span 3;
+      min-height: 0;
+    }
+
+    .okr-card[data-span="4"] { grid-column: span 4; }
+    .okr-card[data-span="5"] { grid-column: span 5; }
+    .okr-card[data-span="6"] { grid-column: span 6; }
+
+    .okr-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .okr-index {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(76, 194, 255, 0.12);
+      color: var(--accent);
+      font-size: 11px;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+
+    .okr-objective {
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .okr-list {
+      display: grid;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .kr {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .kr-name {
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .kr-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .kr-note {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+      margin-top: 6px;
+    }
+
+    .footerbar {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .progress {
+      justify-self: center;
+      width: min(520px, 100%);
+      display: grid;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 1s linear;
+    }
+
+    .footer-left,
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .footer-right {
+      justify-content: flex-end;
+    }
+
+    .mono {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .center {
+      display: grid;
+      place-items: center;
+      min-height: 0;
+    }
+
+    .risk-list,
+    .action-list {
+      display: grid;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .risk-row,
+    .action-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .risk-tag,
+    .action-tag {
+      min-width: 56px;
+      height: 24px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .risk-tag.high { background: rgba(255, 108, 122, 0.18); color: #ff8d9a; }
+    .risk-tag.mid { background: rgba(255, 191, 95, 0.16); color: #ffd084; }
+    .action-tag.now { background: rgba(76, 194, 255, 0.18); color: #7ad2ff; }
+    .action-tag.next { background: rgba(127, 123, 255, 0.2); color: #b2afff; }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1440px) {
+      .overview-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+      }
+
+      .delivery-grid,
+      .forecast-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .okr-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .okr-card[data-span="4"],
+      .okr-card[data-span="5"],
+      .okr-card[data-span="6"] {
+        grid-column: span 6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GST4</div>
+        <div class="brand-copy">
+          <div class="eyebrow">FBA价值流 · Sprint / OKR Carousel</div>
+          <div class="title">FBA-GST4 · 2-Sprint3</div>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="chip">北京时间 11月30日 - 12月11日</div>
+        <div class="chip">工作日剩余 8 天</div>
+        <div class="chip">当前页 <span id="pageLabel" class="mono">1 / 4</span></div>
+      </div>
+      <div class="controls">
+        <button id="prevBtn" class="icon-btn" title="上一页">↑</button>
+        <button id="nextBtn" class="icon-btn" title="下一页">↓</button>
+        <button id="fullscreenBtn" class="icon-btn" title="全屏">⛶</button>
+      </div>
+    </div>
+
+    <div class="viewport">
+      <div id="pages" class="pages"></div>
+    </div>
+
+    <div class="footerbar">
+      <div class="footer-left">
+        <span>主题：FBA-GST4</span>
+        <span>转场：6 组 3D</span>
+        <span id="reloadState">30 分钟热重读待命</span>
+      </div>
+      <div class="progress">
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <div class="center small">
+          <span>本页剩余 <strong id="countdown" class="mono">05:00</strong></span>
+        </div>
+      </div>
+      <div class="footer-right">
+        <span id="snapshotLabel">LG 快照：2026-12-01 15:00</span>
+        <span id="okrSnapshotLabel">OKR 快照：2026-12-01 15:17</span>
+      </div>
+    </div>
+  </div>
+
+  <script id="carousel-data" type="application/json">
+  {
+    "team": "FBA-GST4",
+    "project": "FBA价值流",
+    "sprint": {
+      "name": "2-Sprint3",
+      "status": "进行中",
+      "range": "11月30日 - 12月11日",
+      "snapshot": "2026-12-01 15:00",
+      "remainingWorkdays": 8,
+      "taskCounts": {
+        "todo": 26,
+        "doing": 13,
+        "done": 3
+      },
+      "experimentCounts": {
+        "todo": 15,
+        "doing": 6,
+        "verifying": 0,
+        "done": 0
+      },
+      "taskRate": {
+        "done": 3,
+        "total": 42,
+        "percent": 7.1
+      },
+      "experimentRate": {
+        "done": 0,
+        "total": 21,
+        "percent": 0.0
+      },
+      "forecast": {
+        "speedPerWorkday": 1.5,
+        "taskDoneForecast": 15.0,
+        "taskForecastPercent": 35.7,
+        "status": "无法达成",
+        "basis": "按任务完成数估算，速度和范围不变"
+      },
+      "headline": "任务与实验双线都处于低完成率区间，当前任务趋势预估 35.7%，需要以在途任务收口和实验推进为主线。",
+      "experiments": {
+        "todo": [
+          {
+            "id": "19597",
+            "title": "销售listing优化动作承接",
+            "owner": "雯婧",
+            "tasks": "SQL 脚本、调价队列、复盘跟进"
+          },
+          {
+            "id": "19598",
+            "title": "延迟到货新品广告促进",
+            "owner": "姝璇",
+            "tasks": "方案、脚本文件、实验复盘"
+          },
+          {
+            "id": "19599",
+            "title": "新品重复词根投放",
+            "owner": "姝璇",
+            "tasks": "对象筛选、词根规则、手动补投、看板跟踪"
+          },
+          {
+            "id": "19603",
+            "title": "低广告销售占比高销产品拉升",
+            "owner": "文莉",
+            "tasks": "原因分析、实验方案、队列推送、闭环回调"
+          }
+        ],
+        "doing": [
+          {
+            "id": "19600",
+            "title": "新品承接迭代-v2",
+            "owner": "泽玲",
+            "tasks": "B0 手动与自动方案、执行监控"
+          },
+          {
+            "id": "19601",
+            "title": "动态竞价-v7",
+            "owner": "智强",
+            "tasks": "优化 gave 模型数据采样代码"
+          },
+          {
+            "id": "19602",
+            "title": "选品闭环广告调整agent",
+            "owner": "智强 / 亚柔 / 振辉",
+            "tasks": "多角色协同推进"
+          }
+        ],
+        "watching": [
+          {
+            "id": "17482",
+            "title": "开启关闭广告策略调整",
+            "owner": "雯婧",
+            "tasks": "继续跟进广告活动开启关闭情况"
+          },
+          {
+            "id": "17485",
+            "title": "老品挽回实验",
+            "owner": "亚柔",
+            "tasks": "继续观测"
+          },
+          {
+            "id": "17487",
+            "title": "新老品词源扩充词海打法",
+            "owner": "姝璇 / 泽玲",
+            "tasks": "继续观测"
+          },
+          {
+            "id": "17495",
+            "title": "关键词/投放无效花费挖掘",
+            "owner": "振辉",
+            "tasks": "继续观测"
+          }
+        ]
+      },
+      "taskHighlights": {
+        "todo": [
+          "20266 筛选可承接实验对象组，确定对照组设计实验方案",
+          "20290 新品掉落现状重盘",
+          "20291 B0 手动方案+脚本",
+          "20292 B0 自动方案+脚本"
+        ],
+        "doing": [
+          "20149 复盘黑五/圣诞联动效果",
+          "20110 对比到货新品自动广告延迟与正常表现",
+          "20303 优化 gave 模型数据采样代码"
+        ],
+        "done": [
+          "当前看板统计仅显示任务已完成 3，页面未暴露完整完成卡列表"
+        ]
+      },
+      "risks": [
+        {
+          "level": "high",
+          "title": "任务完成趋势不足",
+          "detail": "按 2 个已纳入工作日、已完成 3 项推算，Sprint 截止仅约 15 / 42，预估完成 35.7%。"
+        },
+        {
+          "level": "high",
+          "title": "实验闭环尚未进入验证",
+          "detail": "实验卡验证中 0、已完成 0，实验主线暂未形成可验收闭环。"
+        },
+        {
+          "level": "mid",
+          "title": "多条实验仍在方案与脚本阶段",
+          "detail": "新品承接、词根投放、销售占比拉升等关键实验仍以方案与脚本推进为主。"
+        }
+      ],
+      "actions": [
+        {
+          "when": "now",
+          "title": "优先收口在途任务",
+          "detail": "集中推进 20149、20110、20303 与 B0 系列任务，先提高任务已完成数。"
+        },
+        {
+          "when": "now",
+          "title": "把实验推进到验证位",
+          "detail": "优先让新品承接迭代、动态竞价、选品闭环广告调整 agent 进入可验证状态。"
+        },
+        {
+          "when": "next",
+          "title": "观测实验转结论",
+          "detail": "17482、17485、17487、17495 已进入继续观测阶段，应补齐实验结果归档和关闭条件。"
+        }
+      ]
+    },
+    "okr": {
+      "docTitle": "GST4 Sprint评审模板-11-12月",
+      "sheet": "OKR",
+      "snapshot": "2026-12-01 15:17",
+      "note": "钉钉文档以隐藏表格文本流提取，部分 KR 只拿到目标、最新值或达成率的可见字段，原始缺失项保持缺失。",
+      "forecast": "数据不足，无法预估",
+      "objectives": [
+        {
+          "id": "O1",
+          "title": "扩大老品5+Listing规模",
+          "span": 4,
+          "krs": [
+            {
+              "name": "全量FBA月销5单+Listing规模",
+              "target": "11.48",
+              "latest": "9.116",
+              "rate": "未提取到整体达成率",
+              "note": "文档可见序列：10.190 / 3.095 / 9.116"
+            },
+            {
+              "name": "全量FBA月度5单维持率",
+              "target": "56.00%",
+              "latest": "43.09%",
+              "rate": "文档未单列",
+              "note": "中间序列：55.68% / 19.66%"
+            },
+            {
+              "name": "全量FBA月度30天无动销率",
+              "target": "27.93%",
+              "latest": "26.40%",
+              "rate": "文档未单列",
+              "note": "负向指标，中间序列：27.24% / 28.42%"
+            }
+          ]
+        },
+        {
+          "id": "O2",
+          "title": "提升新品5+Listing规模",
+          "span": 4,
+          "krs": [
+            {
+              "name": "新品60天成功率",
+              "target": "40.00%",
+              "latest": "35.80%",
+              "rate": "文档未单列",
+              "note": "中间序列：29.59% / 27.96%"
+            },
+            {
+              "name": "FBA新品60天无动销占比",
+              "target": "18%",
+              "latest": "17.59%",
+              "rate": "文档未单列",
+              "note": "中间序列：21.14% / 23.82%"
+            },
+            {
+              "name": "FBA新品广告ACOS",
+              "target": "21.00%",
+              "latest": "21.17%",
+              "rate": "61%",
+              "note": "文档可见序列：21.44% / 21.11% / 21.17% / 0.2117"
+            }
+          ]
+        },
+        {
+          "id": "O3",
+          "title": "提升广告与Listing经营效率",
+          "span": 4,
+          "krs": [
+            {
+              "name": "FBA常规策略ACOS",
+              "target": "18.00%",
+              "latest": "18.83%",
+              "rate": "-419%",
+              "note": "文档可见序列：18.16% / 19.40% / 18.83% / 0.1883"
+            },
+            {
+              "name": "广告费率",
+              "target": "9%",
+              "latest": "10.71%",
+              "rate": "-159%",
+              "note": "中间序列：9.66% / 10.02% / 10.71% / 0.1071"
+            },
+            {
+              "name": "FBA广告市场+类目转化率达标情况",
+              "target": "80%",
+              "latest": "64%",
+              "rate": "-78%",
+              "note": "中间序列：71% / 35% / 64% / 0.64"
+            },
+            {
+              "name": "FBA常规策略广告销售额占比",
+              "target": "0%",
+              "latest": "39.28%",
+              "rate": "-13%",
+              "note": "中间序列：34.91% / 33.73% / 39.28% / 0.3928"
+            },
+            {
+              "name": "广告销售额目标",
+              "target": "2008",
+              "latest": "739.1",
+              "rate": "-192%",
+              "note": "中间序列：1574 / 207.9 / 739.1"
+            },
+            {
+              "name": "有可售库存的FBA listing月曝光量环比增长",
+              "target": "20%",
+              "latest": "#VALUE!",
+              "rate": "无法计算",
+              "note": "文档当前可见值异常：/"
+            },
+            {
+              "name": "有可售库存的FBA listing月转化率",
+              "target": "5%",
+              "latest": "未提取到",
+              "rate": "未提取到",
+              "note": "文档隐藏文本流未返回更多字段"
+            }
+          ]
+        },
+        {
+          "id": "O4",
+          "title": "提升AI广告覆盖和质量",
+          "span": 6,
+          "krs": [
+            {
+              "name": "AI广告全链路运行数量",
+              "target": "0",
+              "latest": "未提取到",
+              "rate": "未提取到",
+              "note": "文档隐藏文本流仅返回目标值"
+            },
+            {
+              "name": "广告开源选品开源增长效率",
+              "target": "-6%",
+              "latest": "0.5197",
+              "rate": "527%",
+              "note": "文档可见序列：51.97% / 0.5197 / 527%"
+            },
+            {
+              "name": "动态竞价增长效率",
+              "target": "-15%",
+              "latest": "0.469",
+              "rate": "1010%",
+              "note": "文档可见序列：-22% / 7400% / 46.90% / 0.469 / 1010%"
+            }
+          ]
+        },
+        {
+          "id": "O5",
+          "title": "构建数据驱动的增长决策支持能力",
+          "span": 6,
+          "krs": [
+            {
+              "name": "搭建广告相关agent",
+              "target": "未提取到",
+              "latest": "未提取到",
+              "rate": "未提取到",
+              "note": "文档隐藏文本流只保留了 KR 名称和单位"
+            },
+            {
+              "name": "推动GST实际使用数据开展增长实验，完成实验前后效果评估，数据驱动实验覆盖率",
+              "target": "1%",
+              "latest": "100%",
+              "rate": "125%",
+              "note": "文档可见末尾值：1% / 100% / 125%"
+            }
+          ]
+        }
+      ]
+    },
+    "playback": {
+      "durations": [300, 300, 30, 30],
+      "reloadEveryMs": 1800000
+    }
+  }
+  </script>
+
+  <script>
+    const initialDataRaw = document.getElementById("carousel-data").textContent;
+    const state = {
+      data: JSON.parse(initialDataRaw),
+      dataRaw: initialDataRaw,
+      pageIndex: 0,
+      pageStartedAt: Date.now(),
+      tickTimer: null,
+      rotationTimer: null,
+      reloadTimer: null,
+      transitionIndex: 0,
+      pages: []
+    };
+
+    const transitionClasses = ["enter-1", "enter-2", "enter-3", "enter-4", "enter-5", "enter-6"];
+
+    const formatPercent = (done, total) => {
+      if (!total) return "无法计算";
+      return `${done} / ${total} · ${(done / total * 100).toFixed(1)}%`;
+    };
+
+    const formatDuration = (seconds) => {
+      const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const ss = String(seconds % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    };
+
+    const escapeHtml = (value) => String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
+
+    const durationForPage = (index) => state.data.playback.durations[index] ?? 30;
+
+    function statusTone(percent) {
+      if (percent > 85) return { label: "正常", tone: "good" };
+      if (percent >= 75) return { label: "有风险", tone: "warn" };
+      return { label: "无法达成", tone: "bad" };
+    }
+
+    function renderOverviewChart() {
+      const { sprint } = state.data;
+      const task = sprint.taskCounts;
+      const total = task.todo + task.doing + task.done;
+      const forecast = sprint.forecast.taskDoneForecast;
+      const points = [
+        { day: "起始", actual: 0, ideal: total, forecast: 0 },
+        { day: "今天", actual: task.done, ideal: total * 0.2, forecast: task.done },
+        { day: "截止", actual: null, ideal: 0, forecast }
+      ];
+
+      const w = 780;
+      const h = 260;
+      const pad = { top: 16, right: 18, bottom: 26, left: 42 };
+      const innerW = w - pad.left - pad.right;
+      const innerH = h - pad.top - pad.bottom;
+      const maxY = Math.max(total, forecast, 1);
+      const x = (index) => pad.left + (innerW / (points.length - 1)) * index;
+      const y = (value) => pad.top + innerH - (value / maxY) * innerH;
+
+      const line = (key) => points
+        .filter((p) => p[key] !== null)
+        .map((p, i) => `${i === 0 ? "M" : "L"} ${x(points.indexOf(p)).toFixed(1)} ${y(p[key]).toFixed(1)}`)
+        .join(" ");
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="任务趋势图">
+          ${Array.from({ length: 5 }).map((_, i) => {
+            const v = maxY * (i / 4);
+            const yy = y(v);
+            return `
+              <line x1="${pad.left}" y1="${yy}" x2="${w - pad.right}" y2="${yy}" stroke="rgba(255,255,255,0.08)" />
+              <text x="4" y="${yy + 4}" fill="rgba(155,183,210,0.9)" font-size="12">${Math.round(v)}</text>
+            `;
+          }).join("")}
+          ${points.map((p, i) => `
+            <line x1="${x(i)}" y1="${pad.top}" x2="${x(i)}" y2="${h - pad.bottom}" stroke="rgba(255,255,255,0.05)" />
+            <text x="${x(i) - 12}" y="${h - 6}" fill="rgba(155,183,210,0.9)" font-size="12">${p.day}</text>
+          `).join("")}
+          <path d="${line("actual")}" fill="none" stroke="#4de0a8" stroke-width="4" stroke-linecap="round" />
+          <path d="${line("ideal")}" fill="none" stroke="#4cc2ff" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" />
+          <path d="${line("forecast")}" fill="none" stroke="#ffbf5f" stroke-width="4" stroke-linecap="round" />
+          ${points.map((p, i) => p.actual !== null ? `<circle cx="${x(i)}" cy="${y(p.actual)}" r="5" fill="#4de0a8" />` : "").join("")}
+          ${points.map((p, i) => p.forecast !== null ? `<circle cx="${x(i)}" cy="${y(p.forecast)}" r="4" fill="#ffbf5f" />` : "").join("")}
+        </svg>
+      `;
+    }
+
+    function renderOverviewPage() {
+      const { sprint } = state.data;
+      const taskTone = statusTone(sprint.forecast.taskForecastPercent);
+      return `
+        <section class="page active">
+          <div class="page-head">
+            <div>
+              <div class="page-title">Sprint 概览</div>
+              <div class="page-subtitle">${escapeHtml(sprint.headline)}</div>
+            </div>
+            <div class="page-stamp">
+              <div>看板：${escapeHtml(sprint.name)} · ${escapeHtml(sprint.status)}</div>
+              <div>日期：${escapeHtml(sprint.range)}</div>
+              <div>快照：${escapeHtml(sprint.snapshot)}</div>
+            </div>
+          </div>
+          <div class="panel-grid overview-grid">
+            <div class="card">
+              <div class="card-title">任务趋势状态</div>
+              <div class="status-line"><span class="dot ${taskTone.tone}"></span>${taskTone.label}（预估完成 ${sprint.forecast.taskForecastPercent.toFixed(1)}%）</div>
+              <div class="big-metric">${formatPercent(sprint.taskRate.done, sprint.taskRate.total)}</div>
+              <div class="metric-note">当前任务完成率。仅按任务列统计：待办 ${sprint.taskCounts.todo}、进行中 ${sprint.taskCounts.doing}、已完成 ${sprint.taskCounts.done}。</div>
+              <div class="stat-row">
+                <div class="stat-cell">
+                  <div class="stat-label">剩余完整工作日</div>
+                  <div class="stat-value">${sprint.remainingWorkdays}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">速度</div>
+                  <div class="stat-value">${sprint.forecast.speedPerWorkday.toFixed(1)}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">截止预测</div>
+                  <div class="stat-value">${sprint.forecast.taskDoneForecast.toFixed(1)}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">范围</div>
+                  <div class="stat-value">${sprint.taskRate.total}</div>
+                </div>
+              </div>
+            </div>
+            <div class="card soft">
+              <div class="card-title">任务与实验盘面</div>
+              <div class="stat-row">
+                <div class="stat-cell">
+                  <div class="stat-label">实验未开始</div>
+                  <div class="stat-value">${sprint.experimentCounts.todo}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">实验进行中</div>
+                  <div class="stat-value">${sprint.experimentCounts.doing}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">实验验证中</div>
+                  <div class="stat-value">${sprint.experimentCounts.verifying}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">实验已完成</div>
+                  <div class="stat-value">${sprint.experimentCounts.done}</div>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-cell">
+                  <div class="stat-label">任务待办</div>
+                  <div class="stat-value">${sprint.taskCounts.todo}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">任务进行中</div>
+                  <div class="stat-value">${sprint.taskCounts.doing}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">任务已完成</div>
+                  <div class="stat-value">${sprint.taskCounts.done}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">实验完成率</div>
+                  <div class="stat-value">${sprint.experimentRate.percent.toFixed(1)}%</div>
+                </div>
+              </div>
+              <div class="metric-note">${escapeHtml(sprint.forecast.basis)}。实验当前仍未进入验证与完成列，需把方案型工作转成验证型工作。</div>
+            </div>
+            <div class="card">
+              <div class="card-title">任务趋势图</div>
+              <div class="chart-wrap">
+                ${renderOverviewChart()}
+                <div class="legend">
+                  <span class="legend-item"><span class="legend-line" style="background:#4de0a8"></span>实际完成</span>
+                  <span class="legend-item"><span class="legend-line" style="background:#4cc2ff"></span>参考线</span>
+                  <span class="legend-item"><span class="legend-line" style="background:#ffbf5f"></span>截止预测</span>
+                </div>
+              </div>
+            </div>
+            <div class="card soft">
+              <div class="card-title">当前焦点</div>
+              <div class="stack">
+                <div class="mini-item">
+                  <strong>实验主线仍在前置阶段</strong>
+                  <span>新品承接迭代-v2、动态竞价-v7、选品闭环广告调整agent 尚未进入验证。</span>
+                </div>
+                <div class="mini-item">
+                  <strong>继续观测类实验需要出结论</strong>
+                  <span>开启关闭广告策略调整、老品挽回实验、词源扩充打法、无效花费挖掘均已进入继续观测。</span>
+                </div>
+                <div class="mini-item">
+                  <strong>交付压力集中在 12 月 1 日到 4 日</strong>
+                  <span>多个实验方案、脚本与监控任务集中落在本周前半段。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderOKRPage() {
+      const { okr } = state.data;
+      const cards = okr.objectives.map((objective) => `
+        <div class="card okr-card" data-span="${objective.span}">
+          <div class="okr-header">
+            <div>
+              <div class="okr-index">${objective.id}</div>
+              <div class="okr-objective">${escapeHtml(objective.title)}</div>
+            </div>
+          </div>
+          <div class="okr-list">
+            ${objective.krs.map((kr) => `
+              <div class="kr">
+                <div class="kr-name">${escapeHtml(kr.name)}</div>
+                <div class="kr-meta">
+                  <span>目标 ${escapeHtml(kr.target)}</span>
+                  <span>最新 ${escapeHtml(kr.latest)}</span>
+                  <span>达成 ${escapeHtml(kr.rate)}</span>
+                </div>
+                <div class="kr-note">${escapeHtml(kr.note)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <section class="page">
+          <div class="page-head">
+            <div>
+              <div class="page-title">OKR</div>
+              <div class="page-subtitle">${escapeHtml(okr.note)}；整体截止预测：${escapeHtml(okr.forecast)}。</div>
+            </div>
+            <div class="page-stamp">
+              <div>文档：${escapeHtml(okr.docTitle)}</div>
+              <div>页签：${escapeHtml(okr.sheet)}</div>
+              <div>快照：${escapeHtml(okr.snapshot)}</div>
+            </div>
+          </div>
+          <div class="panel-grid okr-grid">
+            ${cards}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDeliveryPage() {
+      const { sprint } = state.data;
+
+      const renderItems = (items) => items.map((item) => `
+        <div class="mini-item">
+          <strong>#${item.id} ${escapeHtml(item.title)}</strong>
+          <span>${escapeHtml(item.owner)} · ${escapeHtml(item.tasks)}</span>
+        </div>
+      `).join("");
+
+      return `
+        <section class="page">
+          <div class="page-head">
+            <div>
+              <div class="page-title">交付</div>
+              <div class="page-subtitle">GST 页面按实验主线展示，同时把子任务推进状态单独拆开。</div>
+            </div>
+            <div class="page-stamp">
+              <div>实验未开始 ${sprint.experimentCounts.todo}</div>
+              <div>实验进行中 ${sprint.experimentCounts.doing}</div>
+              <div>验证中 ${sprint.experimentCounts.verifying} · 已完成 ${sprint.experimentCounts.done}</div>
+            </div>
+          </div>
+          <div class="panel-grid delivery-grid">
+            <div class="card">
+              <div class="card-title">未开始实验</div>
+              <div class="item-list">${renderItems(sprint.experiments.todo)}</div>
+            </div>
+            <div class="card soft">
+              <div class="card-title">推进中实验</div>
+              <div class="item-list">${renderItems(sprint.experiments.doing)}</div>
+            </div>
+            <div class="card">
+              <div class="card-title">继续观测 / 验证位</div>
+              <div class="item-list">
+                ${sprint.experimentCounts.verifying === 0 ? `<div class="mini-item"><strong>验证中为空</strong><span>当前看板统计显示实验验证中 0、实验已完成 0。</span></div>` : ""}
+                ${renderItems(sprint.experiments.watching)}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderForecastPage() {
+      const { sprint } = state.data;
+
+      const renderRows = (items, type) => items.map((item) => `
+        <div class="${type}-row">
+          <div class="${type}-tag ${type === "risk" ? item.level : item.when}">${type === "risk" ? (item.level === "high" ? "高风险" : "关注") : (item.when === "now" ? "本轮" : "后续")}</div>
+          <div>
+            <strong>${escapeHtml(item.title)}</strong>
+            <div class="small">${escapeHtml(item.detail)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <section class="page">
+          <div class="page-head">
+            <div>
+              <div class="page-title">预测</div>
+              <div class="page-subtitle">事实与预测分开显示。预测仅按当前任务速度外推，默认范围不变、工作日配置不变。</div>
+            </div>
+            <div class="page-stamp">
+              <div>状态：${escapeHtml(sprint.forecast.status)}</div>
+              <div>任务截止预测：${sprint.forecast.taskDoneForecast.toFixed(1)} / ${sprint.taskRate.total}</div>
+              <div>预估完成：${sprint.forecast.taskForecastPercent.toFixed(1)}%</div>
+            </div>
+          </div>
+          <div class="panel-grid forecast-grid">
+            <div class="card">
+              <div class="card-title">剩余与速度</div>
+              <div class="big-metric">${sprint.taskCounts.todo + sprint.taskCounts.doing}</div>
+              <div class="metric-note">剩余任务量（待办 + 进行中）。</div>
+              <div class="stat-row">
+                <div class="stat-cell">
+                  <div class="stat-label">剩余任务</div>
+                  <div class="stat-value">${sprint.taskCounts.todo + sprint.taskCounts.doing}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">实验未闭环</div>
+                  <div class="stat-value">${sprint.experimentCounts.todo + sprint.experimentCounts.doing + sprint.experimentCounts.verifying}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">速度</div>
+                  <div class="stat-value">${sprint.forecast.speedPerWorkday.toFixed(1)}</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-label">工作日剩余</div>
+                  <div class="stat-value">${sprint.remainingWorkdays}</div>
+                </div>
+              </div>
+              <div class="small">速度口径：已完成任务 3 / 已纳入工作日 2。实验线暂无完成样本，不单独外推实验闭环率。</div>
+            </div>
+            <div class="card soft">
+              <div class="card-title">主要风险</div>
+              <div class="risk-list">${renderRows(sprint.risks, "risk")}</div>
+            </div>
+            <div class="card">
+              <div class="card-title">行动与负责人</div>
+              <div class="action-list">${renderRows(sprint.actions, "action")}</div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildPages() {
+      const container = document.getElementById("pages");
+      container.innerHTML = [
+        renderOKRPage(),
+        renderOverviewPage(),
+        renderDeliveryPage(),
+        renderForecastPage()
+      ].join("");
+      state.pages = Array.from(container.querySelectorAll(".page"));
+      state.pages.forEach((page, index) => {
+        if (index !== 0) page.classList.remove("active");
+      });
+      syncLabels();
+    }
+
+    function syncLabels() {
+      const pageLabel = document.getElementById("pageLabel");
+      pageLabel.textContent = `${state.pageIndex + 1} / ${state.pages.length}`;
+      document.getElementById("snapshotLabel").textContent = `LG 快照：${state.data.sprint.snapshot}`;
+      document.getElementById("okrSnapshotLabel").textContent = `OKR 快照：${state.data.okr.snapshot}`;
+    }
+
+    function showPage(nextIndex) {
+      const previous = state.pages[state.pageIndex];
+      state.pageIndex = (nextIndex + state.pages.length) % state.pages.length;
+      const next = state.pages[state.pageIndex];
+      state.transitionIndex = (state.transitionIndex + 1) % transitionClasses.length;
+
+      previous.classList.remove("active");
+      next.classList.remove(...transitionClasses);
+      next.classList.add(transitionClasses[state.transitionIndex], "active");
+
+      state.pageStartedAt = Date.now();
+      syncLabels();
+      scheduleRotation();
+      updateCountdown();
+    }
+
+    function nextPage() {
+      showPage(state.pageIndex + 1);
+    }
+
+    function prevPage() {
+      showPage(state.pageIndex - 1);
+    }
+
+    function scheduleRotation() {
+      clearTimeout(state.rotationTimer);
+      state.rotationTimer = setTimeout(nextPage, durationForPage(state.pageIndex) * 1000);
+    }
+
+    function updateCountdown() {
+      const duration = durationForPage(state.pageIndex);
+      const elapsed = Math.floor((Date.now() - state.pageStartedAt) / 1000);
+      const remaining = Math.max(0, duration - elapsed);
+      document.getElementById("countdown").textContent = formatDuration(remaining);
+      document.getElementById("progressFill").style.width = `${Math.min(100, (elapsed / duration) * 100)}%`;
+    }
+
+    function setupTick() {
+      clearInterval(state.tickTimer);
+      state.tickTimer = setInterval(updateCountdown, 1000);
+      updateCountdown();
+    }
+
+    async function requestFullscreen() {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+        return;
+      }
+      await document.exitFullscreen();
+    }
+
+    function bindControls() {
+      document.getElementById("nextBtn").addEventListener("click", nextPage);
+      document.getElementById("prevBtn").addEventListener("click", prevPage);
+      document.getElementById("fullscreenBtn").addEventListener("click", requestFullscreen);
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown") nextPage();
+        if (event.key === "ArrowUp") prevPage();
+        if (event.key.toLowerCase() === "f") requestFullscreen();
+      });
+    }
+
+    async function hotReload() {
+      const reloadState = document.getElementById("reloadState");
+      reloadState.textContent = "正在热重读同名文件";
+      try {
+        const frame = document.createElement("iframe");
+        frame.hidden = true;
+        frame.src = window.location.href.split("#")[0] + `?reload=${Date.now()}`;
+        document.body.appendChild(frame);
+        await new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => reject(new Error("reload-timeout")), 15000);
+          frame.onload = () => {
+            clearTimeout(timeout);
+            resolve();
+          };
+        });
+        const nextDataNode = frame.contentDocument && frame.contentDocument.getElementById("carousel-data");
+        if (!nextDataNode) throw new Error("reload-missing-data");
+        const nextDataRaw = nextDataNode.textContent;
+        if (nextDataRaw !== state.dataRaw) {
+          state.data = JSON.parse(nextDataRaw);
+          state.dataRaw = nextDataRaw;
+          buildPages();
+          showPage(state.pageIndex);
+        }
+        frame.remove();
+        reloadState.textContent = "30 分钟热重读成功";
+      } catch (error) {
+        reloadState.textContent = "热重读失败，1 分钟后重试";
+        clearTimeout(state.reloadTimer);
+        state.reloadTimer = setTimeout(hotReload, 60000);
+        return;
+      }
+      clearTimeout(state.reloadTimer);
+      state.reloadTimer = setTimeout(hotReload, state.data.playback.reloadEveryMs);
+    }
+
+    buildPages();
+    bindControls();
+    setupTick();
+    scheduleRotation();
+    state.reloadTimer = setTimeout(hotReload, state.data.playback.reloadEveryMs);
+  </script>
+</body>
+</html>
