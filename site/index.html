@@ -66,10 +66,10 @@
       inset: 0 auto auto 0;
       width: calc(var(--stage-width) * 1px);
       height: calc(var(--stage-height) * 1px);
-      padding: 24px 24px 20px;
+      padding: 20px 20px 18px;
       display: grid;
       grid-template-rows: auto 1fr auto;
-      gap: 18px;
+      gap: 14px;
       transform: scale(var(--stage-scale));
       transform-origin: top left;
     }
@@ -164,7 +164,7 @@
     .viewport {
       position: relative;
       overflow: hidden;
-      border-radius: 20px;
+      border-radius: 18px;
       border: 1px solid var(--line);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
       box-shadow: var(--shadow);
@@ -180,9 +180,9 @@
     .page {
       position: absolute;
       inset: 0;
-      padding: 20px;
+      padding: 18px;
       display: grid;
-      gap: 14px;
+      gap: 12px;
       grid-template-rows: auto 1fr;
       opacity: 0;
       pointer-events: none;
@@ -211,7 +211,7 @@
       display: flex;
       justify-content: space-between;
       gap: 16px;
-      align-items: flex-end;
+      align-items: flex-start;
       min-width: 0;
     }
 
@@ -232,7 +232,7 @@
       font-size: 14px;
       line-height: 1.3;
       margin-top: 6px;
-      max-width: 72ch;
+      max-width: 64ch;
     }
 
     .page-stamp {
@@ -241,8 +241,8 @@
       font-size: 12px;
       line-height: 1.35;
       white-space: normal;
-      max-width: 220px;
-      flex: 0 1 220px;
+      max-width: 200px;
+      flex: 0 1 200px;
     }
 
     .panel-grid {
@@ -271,11 +271,11 @@
       border-radius: 16px;
       border: 1px solid var(--line);
       background: var(--panel);
-      padding: 16px;
+      padding: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .card.soft {
@@ -640,36 +640,36 @@
 
     .hero-card {
       grid-column: span 8;
-      gap: 14px;
+      gap: 10px;
     }
 
     .hero-top {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-      gap: 16px;
+      gap: 14px;
       align-items: start;
     }
 
     .hero-number {
-      margin-top: 12px;
+      margin-top: 8px;
       font-size: clamp(60px, 6.5vw, 104px);
       line-height: 0.95;
       font-weight: 800;
     }
 
     .hero-caption {
-      margin-top: 10px;
-      font-size: 15px;
-      line-height: 1.45;
+      margin-top: 6px;
+      font-size: 14px;
+      line-height: 1.32;
       color: var(--text);
       max-width: 40ch;
     }
 
     .hero-subnote {
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.28;
+      margin-top: 4px;
     }
 
     .metric-grid {
@@ -679,14 +679,14 @@
     }
 
     .metric-chip {
-      min-height: 94px;
-      padding: 14px;
+      min-height: 88px;
+      padding: 12px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.06);
       display: grid;
       align-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .metric-chip-label {
@@ -710,7 +710,7 @@
     .chart-stage {
       flex: 1 1 auto;
       min-height: 0;
-      padding: 14px 14px 10px;
+      padding: 10px 10px 6px;
       border-radius: 18px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
       border: 1px solid rgba(255, 255, 255, 0.05);
@@ -807,25 +807,33 @@
 
     .focus-card {
       grid-column: span 4;
-      gap: 12px;
+      gap: 10px;
       justify-content: space-between;
     }
 
     .focus-card strong {
       font-size: 19px;
       line-height: 1.18;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .focus-card p {
       color: var(--muted);
       font-size: 13px;
       line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .okr-dashboard {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       grid-template-rows: auto auto minmax(0, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
 
     .summary-strip {
@@ -836,9 +844,9 @@
     }
 
     .summary-card {
-      min-height: 98px;
-      padding: 14px;
-      gap: 8px;
+      min-height: 92px;
+      padding: 12px;
+      gap: 6px;
     }
 
     .summary-card .card-title {
@@ -862,9 +870,9 @@
     }
 
     .objective-chip-card {
-      min-height: 92px;
-      padding: 12px 13px;
-      gap: 8px;
+      min-height: 84px;
+      padding: 11px 12px;
+      gap: 6px;
       justify-content: space-between;
     }
 
@@ -880,7 +888,7 @@
       line-height: 1.25;
       font-weight: 700;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -902,8 +910,8 @@
 
     .objective-card {
       min-height: 0;
-      padding: 14px;
-      gap: 10px;
+      padding: 12px;
+      gap: 8px;
     }
 
     .objective-card[data-span="4"] { grid-column: span 4; }
@@ -912,13 +920,13 @@
     .objective-top {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       align-items: flex-start;
     }
 
     .objective-copy {
       display: grid;
-      gap: 6px;
+      gap: 4px;
       min-width: 0;
     }
 
@@ -934,30 +942,38 @@
     }
 
     .objective-title {
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.16;
       font-weight: 700;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .objective-meta {
       color: var(--muted);
       font-size: 11px;
       line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .kr-stack {
       display: grid;
-      gap: 6px;
+      gap: 5px;
       min-height: 0;
     }
 
     .kr-line {
-      padding: 8px 9px;
+      padding: 7px 8px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.05);
       display: grid;
-      gap: 6px;
+      gap: 5px;
     }
 
     .kr-line-head {
@@ -972,6 +988,10 @@
       line-height: 1.3;
       font-weight: 600;
       min-width: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .kr-line-meta {
@@ -1006,7 +1026,7 @@
 
     .objective-footnote {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10px;
       line-height: 1.25;
     }
 
@@ -1023,8 +1043,8 @@
     }
 
     .stage-card {
-      min-height: 124px;
-      gap: 12px;
+      min-height: 116px;
+      gap: 10px;
     }
 
     .stage-title {
@@ -1042,8 +1062,12 @@
 
     .stage-note {
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.4;
+      font-size: 12px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .delivery-columns {
@@ -1056,7 +1080,7 @@
 
     .column-card {
       min-height: 0;
-      gap: 12px;
+      gap: 10px;
     }
 
     .column-head {
@@ -1091,12 +1115,12 @@
     }
 
     .delivery-item {
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.05);
       display: grid;
-      gap: 6px;
+      gap: 5px;
     }
 
     .delivery-top {
@@ -1121,18 +1145,27 @@
       color: var(--text);
       font-size: 11px;
       line-height: 1;
+      white-space: nowrap;
     }
 
     .delivery-title {
       font-size: 13px;
       line-height: 1.25;
       font-weight: 700;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .delivery-tasks {
       color: var(--muted);
       font-size: 11px;
       line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .delivery-tail-note {
@@ -1213,13 +1246,13 @@
 
     .forecast-side-card {
       min-height: 0;
-      padding: 14px;
+      padding: 12px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.05);
       display: grid;
       align-content: start;
-      gap: 8px;
+      gap: 6px;
     }
 
     .forecast-side-label {
@@ -1248,115 +1281,6 @@
     .risk-panel,
     .action-panel {
       min-height: 0;
-    }
-
-    @media (max-width: 1440px) {
-      .hero-card,
-      .flow-card,
-      .summary-strip,
-      .objective-grid,
-      .stage-strip,
-      .delivery-columns,
-      .forecast-bottom {
-        grid-column: 1 / -1;
-      }
-
-      .cockpit-grid,
-      .okr-dashboard,
-      .board-grid,
-      .forecast-board,
-      .delivery-grid,
-      .forecast-grid,
-      .overview-grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-      }
-
-      .hero-top,
-      .forecast-hero {
-        grid-template-columns: 1fr;
-      }
-
-      .summary-strip,
-      .stage-strip,
-      .delivery-columns,
-      .forecast-bottom,
-      .objective-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .objective-card[data-span="4"],
-      .objective-card[data-span="6"],
-      .forecast-bottom > .card:nth-child(1),
-      .forecast-bottom > .card:nth-child(2) {
-        grid-column: span 2;
-      }
-    }
-
-    @media (max-width: 1024px) {
-      .app {
-        padding: 14px;
-        gap: 10px;
-      }
-
-      .topbar,
-      .footerbar {
-        grid-template-columns: 1fr;
-      }
-
-      .meta,
-      .controls,
-      .footer-right,
-      .footer-left {
-        justify-content: flex-start;
-      }
-
-      .summary-strip,
-      .stage-strip,
-      .delivery-columns,
-      .forecast-bottom,
-      .objective-grid,
-      .forecast-side-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .objective-card[data-span="4"],
-      .objective-card[data-span="6"],
-      .forecast-bottom > .card:nth-child(1),
-      .forecast-bottom > .card:nth-child(2) {
-        grid-column: span 1;
-      }
-
-      .metric-grid,
-      .flow-summary {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .page {
-        padding: 14px;
-      }
-
-      .title,
-      .page-title {
-        white-space: normal;
-      }
-
-      .metric-grid,
-      .flow-summary,
-      .forecast-side-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-number {
-        font-size: clamp(52px, 18vw, 82px);
-      }
-
-      .flow-row,
-      .compare-row {
-        grid-template-columns: 1fr;
-      }
     }
   </style>
 </head>
@@ -1953,8 +1877,8 @@
       ];
 
       const w = 780;
-      const h = 290;
-      const pad = { top: 24, right: 72, bottom: 34, left: 48 };
+      const h = 264;
+      const pad = { top: 20, right: 72, bottom: 30, left: 46 };
       const innerW = w - pad.left - pad.right;
       const innerH = h - pad.top - pad.bottom;
       const maxY = Math.max(total, forecast, 1);
@@ -2117,7 +2041,8 @@
       `).join("");
 
       const cards = objectiveViews.map(({ objective, visual }) => {
-        const displayed = objective.krs.slice(0, Math.min(objective.krs.length, 2));
+        const displayCount = objective.span >= 6 ? 2 : 1;
+        const displayed = objective.krs.slice(0, Math.min(objective.krs.length, displayCount));
         return `
           <div class="card objective-card" data-span="${objective.span >= 6 ? 6 : 4}">
             <div class="objective-top">
@@ -2149,7 +2074,7 @@
               }).join("")}
             </div>
             <div class="objective-footnote">
-              ${objective.krs.length > displayed.length ? `其余 ${objective.krs.length - displayed.length} 个 KR 已折叠到详情层。` : visual.missing ? `仍有 ${visual.missing} 个 KR 字段待补。` : "当前页保留关键 KR。"}
+              ${objective.krs.length > displayed.length ? `其余 ${objective.krs.length - displayed.length} 个 KR 已折叠，当前页只保留关键缺口。` : visual.missing ? `仍有 ${visual.missing} 个 KR 字段待补。` : "当前页仅保留最能支撑判断的 KR。"}
             </div>
           </div>
         `;
@@ -2213,6 +2138,12 @@
         </div>
       `).join("");
 
+      const renderCappedItems = (items, tone, limit, tailLabel = "项已折叠") => {
+        const visible = items.slice(0, limit);
+        const hidden = Math.max(0, items.length - visible.length);
+        return `${renderItems(visible, tone)}${hidden ? `<div class="delivery-tail-note">另有 ${hidden} ${tailLabel}</div>` : ""}`;
+      };
+
       return `
         <section class="page">
           <div class="page-head">
@@ -2246,7 +2177,7 @@
                   </div>
                   <div class="column-badge mono">${sprint.experimentCounts.todo}</div>
                 </div>
-                <div class="delivery-list">${renderItems(sprint.experiments.todo, "bad")}</div>
+                <div class="delivery-list">${renderCappedItems(sprint.experiments.todo, "bad", 3)}</div>
               </div>
               <div class="card column-card soft">
                 <div class="column-head">
@@ -2256,7 +2187,7 @@
                   </div>
                   <div class="column-badge mono">${sprint.experimentCounts.doing}</div>
                 </div>
-                <div class="delivery-list">${renderItems(sprint.experiments.doing, "warn")}</div>
+                <div class="delivery-list">${renderCappedItems(sprint.experiments.doing, "warn", 3)}</div>
               </div>
               <div class="card column-card">
                 <div class="column-head">
@@ -2275,7 +2206,7 @@
                     </div>
                   ` : ""}
                   ${renderItems(watchItems, "good")}
-                  ${hiddenWatchCount ? `<div class="delivery-tail-note">另有 ${hiddenWatchCount} 项已折叠。</div>` : ""}
+                  ${hiddenWatchCount ? `<div class="delivery-tail-note">另有 ${hiddenWatchCount} 项继续观测已折叠。</div>` : ""}
                 </div>
               </div>
             </div>
