@@ -1475,9 +1475,11 @@
     }
 
     .objective-detail-card {
+      display: grid;
+      grid-auto-rows: max-content;
+      align-content: start;
       gap: 8px;
       min-height: 0;
-      justify-content: flex-start;
     }
 
     .objective-detail-card[data-density="dense"] {
@@ -1604,8 +1606,10 @@
 
     .objective-kr-grid {
       display: grid;
+      grid-auto-rows: max-content;
       gap: 6px;
       min-height: 0;
+      align-content: start;
     }
 
     .objective-kr-grid[data-density="dense"] {
