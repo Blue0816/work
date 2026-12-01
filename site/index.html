@@ -18,6 +18,9 @@
       --warn: #ffbf5f;
       --bad: #ff6c7a;
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --stage-width: 1920;
+      --stage-height: 1080;
+      --stage-scale: 1;
     }
 
     * {
@@ -39,16 +42,28 @@
 
     body {
       letter-spacing: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-shell {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
     }
 
     .app {
       position: relative;
-      width: 100%;
-      height: 100%;
-      padding: 18px 18px 16px;
+      width: calc(var(--stage-width) * 1px);
+      height: calc(var(--stage-height) * 1px);
+      padding: 24px 24px 20px;
       display: grid;
       grid-template-rows: auto 1fr auto;
-      gap: 14px;
+      gap: 18px;
+      transform: scale(var(--stage-scale));
+      transform-origin: center center;
     }
 
     .topbar,
@@ -192,8 +207,13 @@
       min-width: 0;
     }
 
+    .page-head > :first-child {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
     .page-title {
-      font-size: clamp(28px, 2.8vw, 42px);
+      font-size: clamp(26px, 2.5vw, 40px);
       line-height: 1.05;
       font-weight: 700;
       min-width: 0;
@@ -204,6 +224,7 @@
       font-size: 14px;
       line-height: 1.3;
       margin-top: 6px;
+      max-width: 72ch;
     }
 
     .page-stamp {
@@ -211,8 +232,9 @@
       color: var(--muted);
       font-size: 12px;
       line-height: 1.35;
-      white-space: nowrap;
-      flex: 0 0 auto;
+      white-space: normal;
+      max-width: 220px;
+      flex: 0 1 220px;
     }
 
     .panel-grid {
@@ -551,70 +573,828 @@
       white-space: nowrap;
     }
 
+    .section-label {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .status-pill,
+    .tone-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pill.good,
+    .tone-pill.good {
+      background: rgba(77, 224, 168, 0.16);
+      color: #83efc0;
+    }
+
+    .status-pill.warn,
+    .tone-pill.warn {
+      background: rgba(255, 191, 95, 0.16);
+      color: #ffd084;
+    }
+
+    .status-pill.bad,
+    .tone-pill.bad {
+      background: rgba(255, 108, 122, 0.18);
+      color: #ff9aa5;
+    }
+
+    .status-pill.info,
+    .tone-pill.info {
+      background: rgba(76, 194, 255, 0.16);
+      color: #91ddff;
+    }
+
+    .status-pill.muted,
+    .tone-pill.muted {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    .cockpit-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1.2fr) minmax(0, 0.88fr);
+    }
+
+    .hero-card {
+      grid-column: span 8;
+      gap: 14px;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .hero-number {
+      margin-top: 12px;
+      font-size: clamp(60px, 6.5vw, 104px);
+      line-height: 0.95;
+      font-weight: 800;
+    }
+
+    .hero-caption {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text);
+      max-width: 40ch;
+    }
+
+    .hero-subnote {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-chip {
+      min-height: 94px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      align-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-chip-label {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .metric-chip-value {
+      font-size: clamp(28px, 2.8vw, 44px);
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .metric-chip-note {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .chart-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 14px 14px 10px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .chart-note-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .callout-value {
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .flow-card {
+      grid-column: span 4;
+      gap: 14px;
+    }
+
+    .flow-stack {
+      display: grid;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .flow-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .flow-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .flow-rows {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 82px 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .flow-name {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .flow-track {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .flow-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 999px;
+    }
+
+    .flow-fill.good { background: linear-gradient(90deg, rgba(77, 224, 168, 0.94), rgba(77, 224, 168, 0.55)); }
+    .flow-fill.warn { background: linear-gradient(90deg, rgba(255, 191, 95, 0.94), rgba(255, 191, 95, 0.58)); }
+    .flow-fill.bad { background: linear-gradient(90deg, rgba(255, 108, 122, 0.94), rgba(255, 108, 122, 0.58)); }
+    .flow-fill.info { background: linear-gradient(90deg, rgba(76, 194, 255, 0.94), rgba(76, 194, 255, 0.58)); }
+
+    .flow-value {
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .flow-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .focus-card {
+      grid-column: span 4;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .focus-card strong {
+      font-size: 19px;
+      line-height: 1.18;
+    }
+
+    .focus-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .okr-dashboard {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto auto minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .summary-strip {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .summary-card {
+      min-height: 98px;
+      padding: 14px;
+      gap: 8px;
+    }
+
+    .summary-card .card-title {
+      margin-bottom: 4px;
+    }
+
+    .summary-card .big-metric {
+      font-size: clamp(28px, 3vw, 44px);
+    }
+
+    .summary-card .big-metric.long-text {
+      font-size: clamp(18px, 1.9vw, 26px);
+      line-height: 1.05;
+    }
+
+    .objective-strip {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .objective-chip-card {
+      min-height: 92px;
+      padding: 12px 13px;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .objective-chip-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .objective-chip-title {
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 700;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .objective-chip-meta {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .objective-grid {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 10px;
+      min-height: 0;
+      align-content: start;
+    }
+
+    .objective-card {
+      min-height: 0;
+      padding: 14px;
+      gap: 10px;
+    }
+
+    .objective-card[data-span="4"] { grid-column: span 4; }
+    .objective-card[data-span="6"] { grid-column: span 6; }
+
+    .objective-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .objective-copy {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .objective-id {
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(76, 194, 255, 0.12);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .objective-title {
+      font-size: 16px;
+      line-height: 1.16;
+      font-weight: 700;
+    }
+
+    .objective-meta {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .kr-stack {
+      display: grid;
+      gap: 6px;
+      min-height: 0;
+    }
+
+    .kr-line {
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: grid;
+      gap: 6px;
+    }
+
+    .kr-line-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .kr-line-name {
+      font-size: 12px;
+      line-height: 1.3;
+      font-weight: 600;
+      min-width: 0;
+    }
+
+    .kr-line-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.2;
+    }
+
+    .bullet-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .bullet-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 999px;
+    }
+
+    .bullet-fill.good { background: linear-gradient(90deg, rgba(77, 224, 168, 1), rgba(77, 224, 168, 0.55)); }
+    .bullet-fill.warn { background: linear-gradient(90deg, rgba(255, 191, 95, 1), rgba(255, 191, 95, 0.55)); }
+    .bullet-fill.bad { background: linear-gradient(90deg, rgba(255, 108, 122, 1), rgba(255, 108, 122, 0.55)); }
+    .bullet-fill.info { background: linear-gradient(90deg, rgba(76, 194, 255, 1), rgba(76, 194, 255, 0.55)); }
+    .bullet-fill.muted { background: linear-gradient(90deg, rgba(155, 183, 210, 0.9), rgba(155, 183, 210, 0.35)); }
+
+    .objective-footnote {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .board-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .stage-strip {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stage-card {
+      min-height: 124px;
+      gap: 12px;
+    }
+
+    .stage-title {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .stage-value {
+      font-size: clamp(42px, 4vw, 62px);
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .stage-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .delivery-columns {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .column-card {
+      min-height: 0;
+      gap: 12px;
+    }
+
+    .column-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .column-title {
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .column-badge {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .delivery-list {
+      display: grid;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .delivery-item {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: grid;
+      gap: 6px;
+    }
+
+    .delivery-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .delivery-id {
+      font-size: 11px;
+      line-height: 1;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delivery-owner {
+      width: fit-content;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .delivery-title {
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .delivery-tasks {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .delivery-tail-note {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.3;
+      padding: 0 4px;
+    }
+
+    .forecast-board {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+
+    .forecast-hero {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .forecast-hero-main,
+    .forecast-hero-side {
+      min-height: 0;
+    }
+
+    .compare-strip {
+      display: grid;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 96px 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .compare-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .compare-track {
+      position: relative;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .compare-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 999px;
+    }
+
+    .compare-fill.primary { background: linear-gradient(90deg, rgba(76, 194, 255, 0.96), rgba(127, 123, 255, 0.72)); }
+    .compare-fill.warn { background: linear-gradient(90deg, rgba(255, 191, 95, 0.96), rgba(255, 108, 122, 0.72)); }
+    .compare-fill.good { background: linear-gradient(90deg, rgba(77, 224, 168, 0.96), rgba(76, 194, 255, 0.72)); }
+
+    .compare-value {
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 800;
+      min-width: 70px;
+      text-align: right;
+    }
+
+    .forecast-side-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      height: 100%;
+    }
+
+    .forecast-side-card {
+      min-height: 0;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .forecast-side-label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .forecast-side-value {
+      font-size: clamp(32px, 3vw, 48px);
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .forecast-bottom {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .forecast-bottom > .card:nth-child(1) { grid-column: span 5; }
+    .forecast-bottom > .card:nth-child(2) { grid-column: span 7; }
+
+    .risk-panel,
+    .action-panel {
+      min-height: 0;
+    }
+
     @media (max-width: 1440px) {
+      .hero-card,
+      .flow-card,
+      .summary-strip,
+      .objective-grid,
+      .stage-strip,
+      .delivery-columns,
+      .forecast-bottom {
+        grid-column: 1 / -1;
+      }
+
+      .cockpit-grid,
+      .okr-dashboard,
+      .board-grid,
+      .forecast-board,
+      .delivery-grid,
+      .forecast-grid,
       .overview-grid {
         grid-template-columns: 1fr;
-        grid-template-rows: auto auto auto auto;
+        grid-template-rows: auto;
       }
 
-      .delivery-grid,
-      .forecast-grid {
+      .hero-top,
+      .forecast-hero {
         grid-template-columns: 1fr;
       }
 
-      .okr-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+      .summary-strip,
+      .stage-strip,
+      .delivery-columns,
+      .forecast-bottom,
+      .objective-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .okr-card[data-span="4"],
-      .okr-card[data-span="5"],
-      .okr-card[data-span="6"] {
-        grid-column: span 6;
+      .objective-card[data-span="4"],
+      .objective-card[data-span="6"],
+      .forecast-bottom > .card:nth-child(1),
+      .forecast-bottom > .card:nth-child(2) {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .app {
+        padding: 14px;
+        gap: 10px;
+      }
+
+      .topbar,
+      .footerbar {
+        grid-template-columns: 1fr;
+      }
+
+      .meta,
+      .controls,
+      .footer-right,
+      .footer-left {
+        justify-content: flex-start;
+      }
+
+      .summary-strip,
+      .stage-strip,
+      .delivery-columns,
+      .forecast-bottom,
+      .objective-grid,
+      .forecast-side-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .objective-card[data-span="4"],
+      .objective-card[data-span="6"],
+      .forecast-bottom > .card:nth-child(1),
+      .forecast-bottom > .card:nth-child(2) {
+        grid-column: span 1;
+      }
+
+      .metric-grid,
+      .flow-summary {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 14px;
+      }
+
+      .title,
+      .page-title {
+        white-space: normal;
+      }
+
+      .metric-grid,
+      .flow-summary,
+      .forecast-side-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-number {
+        font-size: clamp(52px, 18vw, 82px);
+      }
+
+      .flow-row,
+      .compare-row {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="topbar">
-      <div class="brand">
-        <div class="brand-mark">GST4</div>
-        <div class="brand-copy">
-          <div class="eyebrow">FBA价值流 · Sprint / OKR Carousel</div>
-          <div class="title">FBA-GST4 · 2-Sprint3</div>
+  <div class="stage-shell">
+    <div class="app">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-mark">GST4</div>
+          <div class="brand-copy">
+            <div class="eyebrow">FBA价值流 · Sprint / OKR Carousel</div>
+            <div class="title">FBA-GST4 · 2-Sprint3</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="chip">北京时间 11月30日 - 12月11日</div>
+          <div class="chip">工作日剩余 8 天</div>
+          <div class="chip">当前页 <span id="pageLabel" class="mono">1 / 4</span></div>
+        </div>
+        <div class="controls">
+          <button id="prevBtn" class="icon-btn" title="上一页">↑</button>
+          <button id="nextBtn" class="icon-btn" title="下一页">↓</button>
+          <button id="fullscreenBtn" class="icon-btn" title="全屏">⛶</button>
         </div>
       </div>
-      <div class="meta">
-        <div class="chip">北京时间 11月30日 - 12月11日</div>
-        <div class="chip">工作日剩余 8 天</div>
-        <div class="chip">当前页 <span id="pageLabel" class="mono">1 / 4</span></div>
-      </div>
-      <div class="controls">
-        <button id="prevBtn" class="icon-btn" title="上一页">↑</button>
-        <button id="nextBtn" class="icon-btn" title="下一页">↓</button>
-        <button id="fullscreenBtn" class="icon-btn" title="全屏">⛶</button>
-      </div>
-    </div>
 
-    <div class="viewport">
-      <div id="pages" class="pages"></div>
-    </div>
-
-    <div class="footerbar">
-      <div class="footer-left">
-        <span>主题：FBA-GST4</span>
-        <span>转场：6 组 3D</span>
-        <span id="reloadState">30 分钟热重读待命</span>
+      <div class="viewport">
+        <div id="pages" class="pages"></div>
       </div>
-      <div class="progress">
-        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-        <div class="center small">
-          <span>本页剩余 <strong id="countdown" class="mono">05:00</strong></span>
+
+      <div class="footerbar">
+        <div class="footer-left">
+          <span>主题：FBA-GST4</span>
+          <span>转场：6 组 3D</span>
+          <span id="reloadState">30 分钟热重读待命</span>
         </div>
-      </div>
-      <div class="footer-right">
-        <span id="snapshotLabel">LG 快照：2026-12-01 15:00</span>
-        <span id="okrSnapshotLabel">OKR 快照：2026-12-01 15:17</span>
+        <div class="progress">
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          <div class="center small">
+            <span>本页剩余 <strong id="countdown" class="mono">05:00</strong></span>
+          </div>
+        </div>
+        <div class="footer-right">
+          <span id="snapshotLabel">LG 快照：2026-12-01 15:00</span>
+          <span id="okrSnapshotLabel">OKR 快照：2026-12-01 15:17</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1000,20 +1780,171 @@
       return { label: "无法达成", tone: "bad" };
     }
 
+    function numericValue(value) {
+      const text = String(value ?? "").trim();
+      if (!text || /未提取到|无法计算|#VALUE!/i.test(text)) return null;
+      const cleaned = text.replaceAll(",", "").replace(/[^0-9.\-]/g, "");
+      if (!cleaned || cleaned === "-" || cleaned === "." || cleaned === "-.") return null;
+      const parsed = Number(cleaned);
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    function clampPercent(value) {
+      return Math.max(0, Math.min(100, value));
+    }
+
+    function toneClass(name) {
+      return ["good", "warn", "bad", "info", "muted"].includes(name) ? name : "muted";
+    }
+
+    function renderPill(label, tone) {
+      return `<span class="tone-pill ${toneClass(tone)}">${escapeHtml(label)}</span>`;
+    }
+
+    function krVisual(kr) {
+      const target = numericValue(kr.target);
+      const latest = numericValue(kr.latest);
+      const rate = numericValue(kr.rate);
+      const negative = /负向指标/.test(kr.note);
+
+      if (latest === null && rate === null) {
+        return { tone: "muted", label: "待补数据", width: 14, summary: "数据未完整返回" };
+      }
+
+      if (latest !== null && target !== null && target > 0) {
+        const ratio = negative ? target / Math.max(latest, target) : latest / target;
+        const width = clampPercent(ratio * 100);
+        let tone = "warn";
+        if (negative) {
+          tone = latest <= target ? "good" : latest <= target * 1.15 ? "warn" : "bad";
+        } else {
+          tone = latest >= target ? "good" : latest >= target * 0.8 ? "warn" : "bad";
+        }
+        return {
+          tone,
+          label: `${negative ? "越低越好" : "对目标"} ${width.toFixed(0)}%`,
+          width: Math.max(width, 8),
+          summary: `最新 ${kr.latest} / 目标 ${kr.target}`
+        };
+      }
+
+      if (rate !== null) {
+        const tone = rate >= 100 ? "good" : rate >= 70 ? "warn" : "bad";
+        return {
+          tone,
+          label: `达成 ${rate.toFixed(0)}%`,
+          width: Math.max(clampPercent(rate), 8),
+          summary: `最新 ${kr.latest} / 达成 ${kr.rate}`
+        };
+      }
+
+      return {
+        tone: "info",
+        label: "仅最新值",
+        width: 26,
+        summary: `最新 ${kr.latest}`
+      };
+    }
+
+    function objectiveVisual(objective) {
+      const visuals = objective.krs.map(krVisual);
+      const weighted = visuals.map((item) => {
+        if (item.tone === "good") return 1;
+        if (item.tone === "warn") return 0.68;
+        if (item.tone === "bad") return 0.28;
+        if (item.tone === "info") return 0.5;
+        return 0.18;
+      });
+      const score = weighted.length ? weighted.reduce((sum, value) => sum + value, 0) / weighted.length : 0;
+      const tone = score >= 0.82 ? "good" : score >= 0.55 ? "warn" : score > 0.18 ? "bad" : "muted";
+      const quantified = objective.krs.filter((kr) => numericValue(kr.latest) !== null || numericValue(kr.rate) !== null).length;
+      return {
+        tone,
+        quantified,
+        missing: objective.krs.length - quantified,
+        score,
+        summary: quantified === 0 ? "当前只适合看方向，不适合下整体结论" : `已量化 ${quantified} / ${objective.krs.length} 个 KR`,
+        visuals
+      };
+    }
+
+    function renderPipelineBars() {
+      const { sprint } = state.data;
+      const taskTotal = sprint.taskCounts.todo + sprint.taskCounts.doing + sprint.taskCounts.done;
+      const expTotal = sprint.experimentCounts.todo + sprint.experimentCounts.doing + sprint.experimentCounts.verifying + sprint.experimentCounts.done;
+      const groups = [
+        {
+          title: "任务流",
+          total: taskTotal,
+          rows: [
+            { label: "待办", value: sprint.taskCounts.todo, tone: "bad" },
+            { label: "进行中", value: sprint.taskCounts.doing, tone: "warn" },
+            { label: "已完成", value: sprint.taskCounts.done, tone: "good" }
+          ]
+        },
+        {
+          title: "实验流",
+          total: expTotal,
+          rows: [
+            { label: "未开始", value: sprint.experimentCounts.todo, tone: "bad" },
+            { label: "进行中", value: sprint.experimentCounts.doing, tone: "warn" },
+            { label: "验证中", value: sprint.experimentCounts.verifying, tone: "info" },
+            { label: "已完成", value: sprint.experimentCounts.done, tone: "good" }
+          ]
+        }
+      ];
+
+      return `
+        <div class="flow-stack">
+          ${groups.map((group) => `
+            <div class="flow-group">
+              <div class="flow-head">
+                <span>${group.title}</span>
+                <span class="mono">总量 ${group.total}</span>
+              </div>
+              <div class="flow-rows">
+                ${group.rows.map((row) => `
+                  <div class="flow-row">
+                    <div class="flow-name">${row.label}</div>
+                    <div class="flow-track">
+                      <div class="flow-fill ${row.tone}" style="width:${group.total ? clampPercent(row.value / group.total * 100) : 0}%"></div>
+                    </div>
+                    <div class="flow-value mono">${row.value}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+          <div class="flow-summary">
+            <div class="metric-chip">
+              <div class="metric-chip-label">任务闭环率</div>
+              <div class="metric-chip-value mono">${sprint.taskRate.percent.toFixed(1)}%</div>
+              <div class="metric-chip-note">已完成 ${sprint.taskCounts.done} / ${taskTotal}</div>
+            </div>
+            <div class="metric-chip">
+              <div class="metric-chip-label">实验闭环率</div>
+              <div class="metric-chip-value mono">${sprint.experimentRate.percent.toFixed(1)}%</div>
+              <div class="metric-chip-note">验证 + 完成 当前仍为 ${sprint.experimentCounts.verifying + sprint.experimentCounts.done}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderOverviewChart() {
       const { sprint } = state.data;
       const task = sprint.taskCounts;
       const total = task.todo + task.doing + task.done;
       const forecast = sprint.forecast.taskDoneForecast;
       const points = [
-        { day: "起始", actual: 0, ideal: total, forecast: 0 },
-        { day: "今天", actual: task.done, ideal: total * 0.2, forecast: task.done },
-        { day: "截止", actual: null, ideal: 0, forecast }
+        { day: "起始", actual: 0, target: 0, forecast: 0 },
+        { day: "今天", actual: task.done, target: total * 0.2, forecast: task.done },
+        { day: "截止", actual: null, target: total, forecast }
       ];
 
       const w = 780;
-      const h = 260;
-      const pad = { top: 16, right: 18, bottom: 26, left: 42 };
+      const h = 290;
+      const pad = { top: 24, right: 72, bottom: 34, left: 48 };
       const innerW = w - pad.left - pad.right;
       const innerH = h - pad.top - pad.bottom;
       const maxY = Math.max(total, forecast, 1);
@@ -1032,18 +1963,22 @@
             const yy = y(v);
             return `
               <line x1="${pad.left}" y1="${yy}" x2="${w - pad.right}" y2="${yy}" stroke="rgba(255,255,255,0.08)" />
-              <text x="4" y="${yy + 4}" fill="rgba(155,183,210,0.9)" font-size="12">${Math.round(v)}</text>
+              <text x="8" y="${yy + 4}" fill="rgba(155,183,210,0.9)" font-size="12">${Math.round(v)}</text>
             `;
           }).join("")}
           ${points.map((p, i) => `
             <line x1="${x(i)}" y1="${pad.top}" x2="${x(i)}" y2="${h - pad.bottom}" stroke="rgba(255,255,255,0.05)" />
-            <text x="${x(i) - 12}" y="${h - 6}" fill="rgba(155,183,210,0.9)" font-size="12">${p.day}</text>
+            <text x="${x(i) - 14}" y="${h - 8}" fill="rgba(155,183,210,0.9)" font-size="12">${p.day}</text>
           `).join("")}
+          <path d="M ${x(0)} ${y(0)} L ${x(1)} ${y(points[1].target)} L ${x(2)} ${y(total)} L ${x(2)} ${y(0)} Z" fill="rgba(76,194,255,0.08)" />
           <path d="${line("actual")}" fill="none" stroke="#4de0a8" stroke-width="4" stroke-linecap="round" />
-          <path d="${line("ideal")}" fill="none" stroke="#4cc2ff" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" />
+          <path d="${line("target")}" fill="none" stroke="#4cc2ff" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" />
           <path d="${line("forecast")}" fill="none" stroke="#ffbf5f" stroke-width="4" stroke-linecap="round" />
           ${points.map((p, i) => p.actual !== null ? `<circle cx="${x(i)}" cy="${y(p.actual)}" r="5" fill="#4de0a8" />` : "").join("")}
           ${points.map((p, i) => p.forecast !== null ? `<circle cx="${x(i)}" cy="${y(p.forecast)}" r="4" fill="#ffbf5f" />` : "").join("")}
+          <text x="${x(2) + 10}" y="${y(total) + 4}" fill="#7ad2ff" font-size="13" font-weight="700">目标 ${total}</text>
+          <text x="${x(2) + 10}" y="${y(forecast) + 4}" fill="#ffd084" font-size="13" font-weight="700">预测 ${forecast.toFixed(1)}</text>
+          <text x="${x(1) + 10}" y="${y(task.done) - 10}" fill="#83efc0" font-size="13" font-weight="700">实际 ${task.done}</text>
         </svg>
       `;
     }
@@ -1051,11 +1986,30 @@
     function renderOverviewPage() {
       const { sprint } = state.data;
       const taskTone = statusTone(sprint.forecast.taskForecastPercent);
+      const totalTasks = sprint.taskCounts.todo + sprint.taskCounts.doing + sprint.taskCounts.done;
+      const remainingTasks = sprint.taskCounts.todo + sprint.taskCounts.doing;
+      const experimentOpen = sprint.experimentCounts.todo + sprint.experimentCounts.doing + sprint.experimentCounts.verifying;
+      const gap = Math.max(0, totalTasks - sprint.forecast.taskDoneForecast);
+      const insights = [
+        {
+          title: "趋势判断先看任务闭环，不再堆细字",
+          detail: `当前已完成 ${sprint.taskCounts.done} / ${totalTasks}，按现速只会到 ${sprint.forecast.taskDoneForecast.toFixed(1)}，和目标还差 ${gap.toFixed(1)}。`
+        },
+        {
+          title: "实验主线堵在前段，验证位还没亮起来",
+          detail: `实验未闭环 ${experimentOpen} 个，其中验证中 ${sprint.experimentCounts.verifying}、已完成 ${sprint.experimentCounts.done}，闭环面板还没有形成正反馈。`
+        },
+        {
+          title: "本轮动作要从“继续做”切到“尽快结论”",
+          detail: "新品承接迭代、动态竞价、选品闭环广告调整 agent 应优先推到可验证，再把继续观测类实验补成结论。"
+        }
+      ];
+
       return `
         <section class="page active">
           <div class="page-head">
             <div>
-              <div class="page-title">Sprint 概览</div>
+              <div class="page-title">Sprint 驾驶舱</div>
               <div class="page-subtitle">${escapeHtml(sprint.headline)}</div>
             </div>
             <div class="page-stamp">
@@ -1064,99 +2018,61 @@
               <div>快照：${escapeHtml(sprint.snapshot)}</div>
             </div>
           </div>
-          <div class="panel-grid overview-grid">
-            <div class="card">
-              <div class="card-title">任务趋势状态</div>
-              <div class="status-line"><span class="dot ${taskTone.tone}"></span>${taskTone.label}（预估完成 ${sprint.forecast.taskForecastPercent.toFixed(1)}%）</div>
-              <div class="big-metric">${formatPercent(sprint.taskRate.done, sprint.taskRate.total)}</div>
-              <div class="metric-note">当前任务完成率。仅按任务列统计：待办 ${sprint.taskCounts.todo}、进行中 ${sprint.taskCounts.doing}、已完成 ${sprint.taskCounts.done}。</div>
-              <div class="stat-row">
-                <div class="stat-cell">
-                  <div class="stat-label">剩余完整工作日</div>
-                  <div class="stat-value">${sprint.remainingWorkdays}</div>
+          <div class="panel-grid cockpit-grid">
+            <div class="card hero-card">
+              <div class="hero-top">
+                <div>
+                  ${renderPill(taskTone.label, taskTone.tone)}
+                  <div class="hero-number mono">${sprint.forecast.taskForecastPercent.toFixed(1)}%</div>
+                  <div class="hero-caption">按当前任务速度，截止只会完成 <strong>${sprint.forecast.taskDoneForecast.toFixed(1)}</strong> / <strong>${totalTasks}</strong>，还差 <strong>${gap.toFixed(1)}</strong> 项。</div>
+                  <div class="hero-subnote">${escapeHtml(sprint.forecast.basis)}，所以首屏优先表达“趋势差距”和“闭环压力”。</div>
                 </div>
-                <div class="stat-cell">
-                  <div class="stat-label">速度</div>
-                  <div class="stat-value">${sprint.forecast.speedPerWorkday.toFixed(1)}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">截止预测</div>
-                  <div class="stat-value">${sprint.forecast.taskDoneForecast.toFixed(1)}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">范围</div>
-                  <div class="stat-value">${sprint.taskRate.total}</div>
-                </div>
-              </div>
-            </div>
-            <div class="card soft">
-              <div class="card-title">任务与实验盘面</div>
-              <div class="stat-row">
-                <div class="stat-cell">
-                  <div class="stat-label">实验未开始</div>
-                  <div class="stat-value">${sprint.experimentCounts.todo}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">实验进行中</div>
-                  <div class="stat-value">${sprint.experimentCounts.doing}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">实验验证中</div>
-                  <div class="stat-value">${sprint.experimentCounts.verifying}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">实验已完成</div>
-                  <div class="stat-value">${sprint.experimentCounts.done}</div>
+                <div class="metric-grid">
+                  <div class="metric-chip">
+                    <div class="metric-chip-label">当前完成</div>
+                    <div class="metric-chip-value mono">${sprint.taskCounts.done}</div>
+                    <div class="metric-chip-note">任务总量 ${totalTasks}</div>
+                  </div>
+                  <div class="metric-chip">
+                    <div class="metric-chip-label">剩余任务</div>
+                    <div class="metric-chip-value mono">${remainingTasks}</div>
+                    <div class="metric-chip-note">待办 + 进行中</div>
+                  </div>
+                  <div class="metric-chip">
+                    <div class="metric-chip-label">工作日剩余</div>
+                    <div class="metric-chip-value mono">${sprint.remainingWorkdays}</div>
+                    <div class="metric-chip-note">北京时间工作日</div>
+                  </div>
+                  <div class="metric-chip">
+                    <div class="metric-chip-label">当前速度</div>
+                    <div class="metric-chip-value mono">${sprint.forecast.speedPerWorkday.toFixed(1)}</div>
+                    <div class="metric-chip-note">项 / 工作日</div>
+                  </div>
                 </div>
               </div>
-              <div class="stat-row">
-                <div class="stat-cell">
-                  <div class="stat-label">任务待办</div>
-                  <div class="stat-value">${sprint.taskCounts.todo}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">任务进行中</div>
-                  <div class="stat-value">${sprint.taskCounts.doing}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">任务已完成</div>
-                  <div class="stat-value">${sprint.taskCounts.done}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">实验完成率</div>
-                  <div class="stat-value">${sprint.experimentRate.percent.toFixed(1)}%</div>
-                </div>
-              </div>
-              <div class="metric-note">${escapeHtml(sprint.forecast.basis)}。实验当前仍未进入验证与完成列，需把方案型工作转成验证型工作。</div>
-            </div>
-            <div class="card">
-              <div class="card-title">任务趋势图</div>
-              <div class="chart-wrap">
+              <div class="chart-stage">
                 ${renderOverviewChart()}
-                <div class="legend">
-                  <span class="legend-item"><span class="legend-line" style="background:#4de0a8"></span>实际完成</span>
-                  <span class="legend-item"><span class="legend-line" style="background:#4cc2ff"></span>参考线</span>
-                  <span class="legend-item"><span class="legend-line" style="background:#ffbf5f"></span>截止预测</span>
+                <div class="chart-note-row">
+                  <div class="legend">
+                    <span class="legend-item"><span class="legend-line" style="background:#4de0a8"></span>实际完成</span>
+                    <span class="legend-item"><span class="legend-line" style="background:#4cc2ff"></span>目标节奏</span>
+                    <span class="legend-item"><span class="legend-line" style="background:#ffbf5f"></span>截止预测</span>
+                  </div>
+                  <div class="small">今天的目标节奏约 ${Math.round(totalTasks * 0.2)} 项，当前实际仅 ${sprint.taskCounts.done} 项。</div>
                 </div>
               </div>
             </div>
-            <div class="card soft">
-              <div class="card-title">当前焦点</div>
-              <div class="stack">
-                <div class="mini-item">
-                  <strong>实验主线仍在前置阶段</strong>
-                  <span>新品承接迭代-v2、动态竞价-v7、选品闭环广告调整agent 尚未进入验证。</span>
-                </div>
-                <div class="mini-item">
-                  <strong>继续观测类实验需要出结论</strong>
-                  <span>开启关闭广告策略调整、老品挽回实验、词源扩充打法、无效花费挖掘均已进入继续观测。</span>
-                </div>
-                <div class="mini-item">
-                  <strong>交付压力集中在 12 月 1 日到 4 日</strong>
-                  <span>多个实验方案、脚本与监控任务集中落在本周前半段。</span>
-                </div>
-              </div>
+            <div class="card flow-card soft">
+              <div class="section-label">流转结构</div>
+              ${renderPipelineBars()}
             </div>
+            ${insights.map((item) => `
+              <div class="card focus-card">
+                <div class="section-label">当前结论</div>
+                <strong>${escapeHtml(item.title)}</strong>
+                <p>${escapeHtml(item.detail)}</p>
+              </div>
+            `).join("")}
           </div>
         </section>
       `;
@@ -1164,45 +2080,100 @@
 
     function renderOKRPage() {
       const { okr } = state.data;
-      const cards = okr.objectives.map((objective) => `
-        <div class="card okr-card" data-span="${objective.span}">
-          <div class="okr-header">
-            <div>
-              <div class="okr-index">${objective.id}</div>
-              <div class="okr-objective">${escapeHtml(objective.title)}</div>
-            </div>
+      const objectiveViews = okr.objectives.map((objective) => ({ objective, visual: objectiveVisual(objective) }));
+      const allKrs = objectiveViews.flatMap(({ objective }) => objective.krs);
+      const quantified = objectiveViews.reduce((sum, item) => sum + item.visual.quantified, 0);
+      const missing = allKrs.length - quantified;
+      const pressured = objectiveViews.filter((item) => item.visual.tone === "bad").length;
+      const summaryCards = [
+        { label: "目标组", value: okr.objectives.length, note: "按目标组阅读整体方向" },
+        { label: "可量化 KR", value: quantified, note: `总 KR ${allKrs.length}` },
+        { label: "数据缺口 KR", value: missing, note: "缺字段时不硬算结论" },
+        { label: "承压目标组", value: pressured, note: "优先盯红黄标签" }
+      ];
+
+      const objectiveStrip = objectiveViews.map(({ objective, visual }) => `
+        <div class="card objective-chip-card soft">
+          <div class="objective-chip-top">
+            <div class="objective-id">${objective.id}</div>
+            ${renderPill(visual.tone === "muted" ? "待补" : visual.tone === "good" ? "较稳" : visual.tone === "warn" ? "关注" : "承压", visual.tone)}
           </div>
-          <div class="okr-list">
-            ${objective.krs.map((kr) => `
-              <div class="kr">
-                <div class="kr-name">${escapeHtml(kr.name)}</div>
-                <div class="kr-meta">
-                  <span>目标 ${escapeHtml(kr.target)}</span>
-                  <span>最新 ${escapeHtml(kr.latest)}</span>
-                  <span>达成 ${escapeHtml(kr.rate)}</span>
-                </div>
-                <div class="kr-note">${escapeHtml(kr.note)}</div>
-              </div>
-            `).join("")}
+          <div class="objective-chip-title">${escapeHtml(objective.title)}</div>
+          <div class="bullet-track">
+            <div class="bullet-fill ${visual.tone}" style="width:${Math.max(12, Math.round(visual.score * 100))}%"></div>
           </div>
+          <div class="objective-chip-meta">健康度 ${Math.round(visual.score * 100)}% · 已量化 ${visual.quantified}/${objective.krs.length}</div>
         </div>
       `).join("");
+
+      const cards = objectiveViews.map(({ objective, visual }) => {
+        const displayed = objective.krs.slice(0, Math.min(objective.krs.length, 2));
+        return `
+          <div class="card objective-card" data-span="${objective.span >= 6 ? 6 : 4}">
+            <div class="objective-top">
+              <div class="objective-copy">
+                <div class="objective-id">${objective.id}</div>
+                <div class="objective-title">${escapeHtml(objective.title)}</div>
+                <div class="objective-meta">${escapeHtml(visual.summary)}</div>
+              </div>
+              ${renderPill(visual.tone === "muted" ? "数据待补" : visual.tone === "good" ? "较稳" : visual.tone === "warn" ? "关注" : "承压", visual.tone)}
+            </div>
+            <div class="kr-stack">
+              ${displayed.map((kr) => {
+                const item = krVisual(kr);
+                return `
+                  <div class="kr-line">
+                    <div class="kr-line-head">
+                      <div class="kr-line-name">${escapeHtml(kr.name)}</div>
+                      ${renderPill(item.label, item.tone)}
+                    </div>
+                    <div class="bullet-track">
+                      <div class="bullet-fill ${item.tone}" style="width:${item.width}%"></div>
+                    </div>
+                    <div class="kr-line-meta">
+                      <span>最新 ${escapeHtml(kr.latest)}</span>
+                      <span>目标 ${escapeHtml(kr.target)}</span>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <div class="objective-footnote">
+              ${objective.krs.length > displayed.length ? `其余 ${objective.krs.length - displayed.length} 个 KR 已折叠到详情层。` : visual.missing ? `仍有 ${visual.missing} 个 KR 字段待补。` : "当前页保留关键 KR。"}
+            </div>
+          </div>
+        `;
+      }).join("");
 
       return `
         <section class="page">
           <div class="page-head">
             <div>
-              <div class="page-title">OKR</div>
-              <div class="page-subtitle">${escapeHtml(okr.note)}；整体截止预测：${escapeHtml(okr.forecast)}。</div>
+              <div class="page-title">OKR 总览</div>
+              <div class="page-subtitle">先看目标组状态，再看关键 KR 缺口。</div>
             </div>
             <div class="page-stamp">
-              <div>文档：${escapeHtml(okr.docTitle)}</div>
-              <div>页签：${escapeHtml(okr.sheet)}</div>
+              <div>来源：OKR 文档 · ${escapeHtml(okr.sheet)}</div>
               <div>快照：${escapeHtml(okr.snapshot)}</div>
+              <div>${missing ? `缺口 KR ${missing}` : "量化字段较完整"}</div>
             </div>
           </div>
-          <div class="panel-grid okr-grid">
-            ${cards}
+          <div class="panel-grid okr-dashboard">
+            <div class="summary-strip">
+              ${summaryCards.map((item) => `
+                <div class="card summary-card">
+                  <div class="card-title">${escapeHtml(item.label)}</div>
+                  <div class="big-metric${String(item.value).length > 8 ? " long-text" : ""}">${escapeHtml(String(item.value))}</div>
+                  <div class="metric-note">${escapeHtml(item.note)}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="objective-strip">
+              ${objectiveStrip}
+            </div>
+            <div class="objective-grid">
+              ${cards}
+            </div>
           </div>
         </section>
       `;
@@ -1210,11 +2181,25 @@
 
     function renderDeliveryPage() {
       const { sprint } = state.data;
+      const watchItems = sprint.experiments.watching.slice(0, 2);
+      const hiddenWatchCount = Math.max(0, sprint.experiments.watching.length - watchItems.length);
 
-      const renderItems = (items) => items.map((item) => `
-        <div class="mini-item">
-          <strong>#${item.id} ${escapeHtml(item.title)}</strong>
-          <span>${escapeHtml(item.owner)} · ${escapeHtml(item.tasks)}</span>
+      const stages = [
+        { title: "未开始", value: sprint.experimentCounts.todo, note: "还在方案、对象筛选、脚本准备", tone: "bad" },
+        { title: "进行中", value: sprint.experimentCounts.doing, note: "需要推进到可验证，不要长期停留", tone: "warn" },
+        { title: "验证中", value: sprint.experimentCounts.verifying, note: "这里是闭环前的关键位置", tone: "info" },
+        { title: "已完成", value: sprint.experimentCounts.done, note: "当前尚未形成完成样本", tone: "good" }
+      ];
+
+      const renderItems = (items, tone) => items.map((item) => `
+        <div class="delivery-item">
+          <div class="delivery-top">
+            <div class="delivery-id">#${item.id}</div>
+            <div class="delivery-owner">${escapeHtml(item.owner)}</div>
+          </div>
+          <div class="delivery-title">${escapeHtml(item.title)}</div>
+          <div class="delivery-tasks">${escapeHtml(item.tasks)}</div>
+          ${renderPill(tone === "good" ? "继续观测" : tone === "warn" ? "推进中" : "待启动", tone)}
         </div>
       `).join("");
 
@@ -1222,8 +2207,8 @@
         <section class="page">
           <div class="page-head">
             <div>
-              <div class="page-title">交付</div>
-              <div class="page-subtitle">GST 页面按实验主线展示，同时把子任务推进状态单独拆开。</div>
+              <div class="page-title">交付看板</div>
+              <div class="page-subtitle">先看实验流转，再看每段最该盯的卡。</div>
             </div>
             <div class="page-stamp">
               <div>实验未开始 ${sprint.experimentCounts.todo}</div>
@@ -1231,20 +2216,57 @@
               <div>验证中 ${sprint.experimentCounts.verifying} · 已完成 ${sprint.experimentCounts.done}</div>
             </div>
           </div>
-          <div class="panel-grid delivery-grid">
-            <div class="card">
-              <div class="card-title">未开始实验</div>
-              <div class="item-list">${renderItems(sprint.experiments.todo)}</div>
+          <div class="panel-grid board-grid">
+            <div class="stage-strip">
+              ${stages.map((stage) => `
+                <div class="card stage-card">
+                  <div class="stage-title">${stage.title}</div>
+                  <div class="stage-value mono">${stage.value}</div>
+                  ${renderPill(stage.title, stage.tone)}
+                  <div class="stage-note">${stage.note}</div>
+                </div>
+              `).join("")}
             </div>
-            <div class="card soft">
-              <div class="card-title">推进中实验</div>
-              <div class="item-list">${renderItems(sprint.experiments.doing)}</div>
-            </div>
-            <div class="card">
-              <div class="card-title">继续观测 / 验证位</div>
-              <div class="item-list">
-                ${sprint.experimentCounts.verifying === 0 ? `<div class="mini-item"><strong>验证中为空</strong><span>当前看板统计显示实验验证中 0、实验已完成 0。</span></div>` : ""}
-                ${renderItems(sprint.experiments.watching)}
+            <div class="delivery-columns">
+              <div class="card column-card">
+                <div class="column-head">
+                  <div>
+                    <div class="section-label">待启动实验</div>
+                    <div class="column-title">未开始</div>
+                  </div>
+                  <div class="column-badge mono">${sprint.experimentCounts.todo}</div>
+                </div>
+                <div class="delivery-list">${renderItems(sprint.experiments.todo, "bad")}</div>
+              </div>
+              <div class="card column-card soft">
+                <div class="column-head">
+                  <div>
+                    <div class="section-label">本轮重点</div>
+                    <div class="column-title">推进中</div>
+                  </div>
+                  <div class="column-badge mono">${sprint.experimentCounts.doing}</div>
+                </div>
+                <div class="delivery-list">${renderItems(sprint.experiments.doing, "warn")}</div>
+              </div>
+              <div class="card column-card">
+                <div class="column-head">
+                  <div>
+                    <div class="section-label">需要结论</div>
+                    <div class="column-title">继续观测 / 验证位</div>
+                  </div>
+                  <div class="column-badge mono">${sprint.experiments.watching.length}</div>
+                </div>
+                <div class="delivery-list">
+                  ${sprint.experimentCounts.verifying === 0 ? `
+                    <div class="delivery-item">
+                      <div class="delivery-title">验证位当前为空</div>
+                      <div class="delivery-tasks">这意味着实验链路还没走到“可判断是否有效”的阶段。</div>
+                      ${renderPill("需要补验证", "info")}
+                    </div>
+                  ` : ""}
+                  ${renderItems(watchItems, "good")}
+                  ${hiddenWatchCount ? `<div class="delivery-tail-note">另有 ${hiddenWatchCount} 项已折叠。</div>` : ""}
+                </div>
               </div>
             </div>
           </div>
@@ -1270,7 +2292,7 @@
           <div class="page-head">
             <div>
               <div class="page-title">预测</div>
-              <div class="page-subtitle">事实与预测分开显示。预测仅按当前任务速度外推，默认范围不变、工作日配置不变。</div>
+              <div class="page-subtitle">这页把“结果差距”和“马上该做什么”放在同一屏，适合轮播到大屏时直接给判断。</div>
             </div>
             <div class="page-stamp">
               <div>状态：${escapeHtml(sprint.forecast.status)}</div>
@@ -1278,38 +2300,70 @@
               <div>预估完成：${sprint.forecast.taskForecastPercent.toFixed(1)}%</div>
             </div>
           </div>
-          <div class="panel-grid forecast-grid">
-            <div class="card">
-              <div class="card-title">剩余与速度</div>
-              <div class="big-metric">${sprint.taskCounts.todo + sprint.taskCounts.doing}</div>
-              <div class="metric-note">剩余任务量（待办 + 进行中）。</div>
-              <div class="stat-row">
-                <div class="stat-cell">
-                  <div class="stat-label">剩余任务</div>
-                  <div class="stat-value">${sprint.taskCounts.todo + sprint.taskCounts.doing}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">实验未闭环</div>
-                  <div class="stat-value">${sprint.experimentCounts.todo + sprint.experimentCounts.doing + sprint.experimentCounts.verifying}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">速度</div>
-                  <div class="stat-value">${sprint.forecast.speedPerWorkday.toFixed(1)}</div>
-                </div>
-                <div class="stat-cell">
-                  <div class="stat-label">工作日剩余</div>
-                  <div class="stat-value">${sprint.remainingWorkdays}</div>
+          <div class="panel-grid forecast-board">
+            <div class="card forecast-hero">
+              <div class="forecast-hero-main">
+                <div class="section-label">结果差距</div>
+                <div class="hero-number mono">${sprint.forecast.taskDoneForecast.toFixed(0)}</div>
+                <div class="hero-caption">按当前速度，Sprint 截止预测完成 ${sprint.forecast.taskDoneForecast.toFixed(1)} 项，只达到目标范围 ${sprint.taskRate.total} 的 ${sprint.forecast.taskForecastPercent.toFixed(1)}%。</div>
+                <div class="compare-strip">
+                  <div class="compare-row">
+                    <div class="compare-label">预测完成</div>
+                    <div class="compare-track">
+                      <div class="compare-fill warn" style="width:${clampPercent(sprint.forecast.taskDoneForecast / sprint.taskRate.total * 100)}%"></div>
+                    </div>
+                    <div class="compare-value mono">${sprint.forecast.taskDoneForecast.toFixed(1)}</div>
+                  </div>
+                  <div class="compare-row">
+                    <div class="compare-label">目标范围</div>
+                    <div class="compare-track">
+                      <div class="compare-fill primary" style="width:100%"></div>
+                    </div>
+                    <div class="compare-value mono">${sprint.taskRate.total}</div>
+                  </div>
+                  <div class="compare-row">
+                    <div class="compare-label">差距</div>
+                    <div class="compare-track">
+                      <div class="compare-fill good" style="width:${clampPercent((sprint.taskRate.total - sprint.forecast.taskDoneForecast) / sprint.taskRate.total * 100)}%"></div>
+                    </div>
+                    <div class="compare-value mono">${(sprint.taskRate.total - sprint.forecast.taskDoneForecast).toFixed(1)}</div>
+                  </div>
                 </div>
               </div>
-              <div class="small">速度口径：已完成任务 3 / 已纳入工作日 2。实验线暂无完成样本，不单独外推实验闭环率。</div>
+              <div class="forecast-hero-side">
+                <div class="forecast-side-grid">
+                  <div class="forecast-side-card">
+                    <div class="forecast-side-label">剩余任务</div>
+                    <div class="forecast-side-value mono">${sprint.taskCounts.todo + sprint.taskCounts.doing}</div>
+                    <div class="small">待办 + 进行中</div>
+                  </div>
+                  <div class="forecast-side-card">
+                    <div class="forecast-side-label">未闭环实验</div>
+                    <div class="forecast-side-value mono">${sprint.experimentCounts.todo + sprint.experimentCounts.doing + sprint.experimentCounts.verifying}</div>
+                    <div class="small">实验尚未走完闭环</div>
+                  </div>
+                  <div class="forecast-side-card">
+                    <div class="forecast-side-label">工作日剩余</div>
+                    <div class="forecast-side-value mono">${sprint.remainingWorkdays}</div>
+                    <div class="small">工作日口径</div>
+                  </div>
+                  <div class="forecast-side-card">
+                    <div class="forecast-side-label">当前速度</div>
+                    <div class="forecast-side-value mono">${sprint.forecast.speedPerWorkday.toFixed(1)}</div>
+                    <div class="small">项 / 工作日</div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="card soft">
-              <div class="card-title">主要风险</div>
-              <div class="risk-list">${renderRows(sprint.risks, "risk")}</div>
-            </div>
-            <div class="card">
-              <div class="card-title">行动与负责人</div>
-              <div class="action-list">${renderRows(sprint.actions, "action")}</div>
+            <div class="forecast-bottom">
+              <div class="card risk-panel soft">
+                <div class="card-title">主要风险</div>
+                <div class="risk-list">${renderRows(sprint.risks, "risk")}</div>
+              </div>
+              <div class="card action-panel">
+                <div class="card-title">本轮动作</div>
+                <div class="action-list">${renderRows(sprint.actions, "action")}</div>
+              </div>
             </div>
           </div>
         </section>
@@ -1319,15 +2373,20 @@
     function buildPages() {
       const container = document.getElementById("pages");
       container.innerHTML = [
-        renderOKRPage(),
         renderOverviewPage(),
+        renderOKRPage(),
         renderDeliveryPage(),
         renderForecastPage()
       ].join("");
       state.pages = Array.from(container.querySelectorAll(".page"));
+      const requested = Number(new URLSearchParams(window.location.search).get("page"));
+      const startIndex = Number.isInteger(requested) && requested >= 1 && requested <= state.pages.length ? requested - 1 : state.pageIndex;
+      state.pageIndex = Math.max(0, Math.min(startIndex, state.pages.length - 1));
       state.pages.forEach((page, index) => {
-        if (index !== 0) page.classList.remove("active");
+        page.classList.toggle("active", index === state.pageIndex);
+        if (index !== state.pageIndex) page.classList.remove(...transitionClasses);
       });
+      state.pageStartedAt = Date.now();
       syncLabels();
     }
 
@@ -1367,6 +2426,14 @@
       state.rotationTimer = setTimeout(nextPage, durationForPage(state.pageIndex) * 1000);
     }
 
+    function syncStageScale() {
+      const root = document.documentElement;
+      const stageWidth = Number(getComputedStyle(root).getPropertyValue("--stage-width")) || 1920;
+      const stageHeight = Number(getComputedStyle(root).getPropertyValue("--stage-height")) || 1080;
+      const scale = Math.min(window.innerWidth / stageWidth, window.innerHeight / stageHeight);
+      root.style.setProperty("--stage-scale", Math.max(scale, 0.1).toFixed(4));
+    }
+
     function updateCountdown() {
       const duration = durationForPage(state.pageIndex);
       const elapsed = Math.floor((Date.now() - state.pageStartedAt) / 1000);
@@ -1393,6 +2460,8 @@
       document.getElementById("nextBtn").addEventListener("click", nextPage);
       document.getElementById("prevBtn").addEventListener("click", prevPage);
       document.getElementById("fullscreenBtn").addEventListener("click", requestFullscreen);
+      window.addEventListener("resize", syncStageScale);
+      document.addEventListener("fullscreenchange", syncStageScale);
       window.addEventListener("keydown", (event) => {
         if (event.key === "ArrowDown") nextPage();
         if (event.key === "ArrowUp") prevPage();
@@ -1437,6 +2506,7 @@
     }
 
     buildPages();
+    syncStageScale();
     bindControls();
     setupTick();
     scheduleRotation();
