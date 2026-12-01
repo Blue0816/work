@@ -54,8 +54,16 @@
       overflow: hidden;
     }
 
-    .app {
+    .stage-frame {
       position: relative;
+      width: calc(var(--stage-width) * var(--stage-scale) * 1px);
+      height: calc(var(--stage-height) * var(--stage-scale) * 1px);
+      flex: 0 0 auto;
+    }
+
+    .app {
+      position: absolute;
+      inset: 0 auto auto 0;
       width: calc(var(--stage-width) * 1px);
       height: calc(var(--stage-height) * 1px);
       padding: 24px 24px 20px;
@@ -63,7 +71,7 @@
       grid-template-rows: auto 1fr auto;
       gap: 18px;
       transform: scale(var(--stage-scale));
-      transform-origin: center center;
+      transform-origin: top left;
     }
 
     .topbar,
@@ -1354,46 +1362,48 @@
 </head>
 <body>
   <div class="stage-shell">
-    <div class="app">
-      <div class="topbar">
-        <div class="brand">
-          <div class="brand-mark">GST4</div>
-          <div class="brand-copy">
-            <div class="eyebrow">FBA价值流 · Sprint / OKR Carousel</div>
-            <div class="title">FBA-GST4 · 2-Sprint3</div>
+    <div class="stage-frame">
+      <div class="app">
+        <div class="topbar">
+          <div class="brand">
+            <div class="brand-mark">GST4</div>
+            <div class="brand-copy">
+              <div class="eyebrow">FBA价值流 · Sprint / OKR Carousel</div>
+              <div class="title">FBA-GST4 · 2-Sprint3</div>
+            </div>
+          </div>
+          <div class="meta">
+            <div class="chip">北京时间 11月30日 - 12月11日</div>
+            <div class="chip">工作日剩余 8 天</div>
+            <div class="chip">当前页 <span id="pageLabel" class="mono">1 / 4</span></div>
+          </div>
+          <div class="controls">
+            <button id="prevBtn" class="icon-btn" title="上一页">↑</button>
+            <button id="nextBtn" class="icon-btn" title="下一页">↓</button>
+            <button id="fullscreenBtn" class="icon-btn" title="全屏">⛶</button>
           </div>
         </div>
-        <div class="meta">
-          <div class="chip">北京时间 11月30日 - 12月11日</div>
-          <div class="chip">工作日剩余 8 天</div>
-          <div class="chip">当前页 <span id="pageLabel" class="mono">1 / 4</span></div>
-        </div>
-        <div class="controls">
-          <button id="prevBtn" class="icon-btn" title="上一页">↑</button>
-          <button id="nextBtn" class="icon-btn" title="下一页">↓</button>
-          <button id="fullscreenBtn" class="icon-btn" title="全屏">⛶</button>
-        </div>
-      </div>
 
-      <div class="viewport">
-        <div id="pages" class="pages"></div>
-      </div>
-
-      <div class="footerbar">
-        <div class="footer-left">
-          <span>主题：FBA-GST4</span>
-          <span>转场：6 组 3D</span>
-          <span id="reloadState">30 分钟热重读待命</span>
+        <div class="viewport">
+          <div id="pages" class="pages"></div>
         </div>
-        <div class="progress">
-          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-          <div class="center small">
-            <span>本页剩余 <strong id="countdown" class="mono">05:00</strong></span>
+
+        <div class="footerbar">
+          <div class="footer-left">
+            <span>主题：FBA-GST4</span>
+            <span>转场：6 组 3D</span>
+            <span id="reloadState">30 分钟热重读待命</span>
           </div>
-        </div>
-        <div class="footer-right">
-          <span id="snapshotLabel">LG 快照：2026-12-01 15:00</span>
-          <span id="okrSnapshotLabel">OKR 快照：2026-12-01 15:17</span>
+          <div class="progress">
+            <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+            <div class="center small">
+              <span>本页剩余 <strong id="countdown" class="mono">05:00</strong></span>
+            </div>
+          </div>
+          <div class="footer-right">
+            <span id="snapshotLabel">LG 快照：2026-12-01 15:00</span>
+            <span id="okrSnapshotLabel">OKR 快照：2026-12-01 15:17</span>
+          </div>
         </div>
       </div>
     </div>
