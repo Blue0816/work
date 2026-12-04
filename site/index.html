@@ -1658,6 +1658,17 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
+    .objective-kr-grid[data-cols="3"] .kr-detail-top,
+    .objective-kr-grid[data-cols="4"] .kr-detail-top {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3px;
+    }
+
+    .objective-kr-grid[data-cols="3"] .kr-detail-top .tone-pill,
+    .objective-kr-grid[data-cols="4"] .kr-detail-top .tone-pill {
+      justify-self: start;
+    }
+
     .objective-kr-grid[data-cols="2"][data-density="ultra"] .kr-detail-top,
     .objective-kr-grid[data-cols="3"][data-density="ultra"] .kr-detail-top,
     .objective-kr-grid[data-cols="4"][data-density="ultra"] .kr-detail-top {
@@ -1712,6 +1723,10 @@
       line-height: 1.14;
       font-weight: 600;
       min-width: 0;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
       overflow-wrap: anywhere;
     }
 
