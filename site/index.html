@@ -1496,7 +1496,7 @@
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 6px;
       min-height: 0;
-      align-content: start;
+      align-content: stretch;
       grid-auto-flow: dense;
     }
 
@@ -1658,12 +1658,14 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
+    .objective-kr-grid[data-cols="2"] .kr-detail-top,
     .objective-kr-grid[data-cols="3"] .kr-detail-top,
     .objective-kr-grid[data-cols="4"] .kr-detail-top {
       grid-template-columns: minmax(0, 1fr);
       gap: 3px;
     }
 
+    .objective-kr-grid[data-cols="2"] .kr-detail-top .tone-pill,
     .objective-kr-grid[data-cols="3"] .kr-detail-top .tone-pill,
     .objective-kr-grid[data-cols="4"] .kr-detail-top .tone-pill {
       justify-self: start;
@@ -1765,6 +1767,11 @@
     .kr-detail-meta span {
       min-width: 0;
       overflow-wrap: anywhere;
+    }
+
+    .objective-kr-grid[data-cols="2"] .kr-detail-meta {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2px 6px;
     }
 
     .objective-detail-card .tone-pill {
@@ -1941,6 +1948,96 @@
       height: 7px;
     }
 
+    .okr-page[data-fit="micro"] .page-head.compact {
+      gap: 5px;
+    }
+
+    .okr-page[data-fit="micro"] .page-head.compact .page-title {
+      font-size: clamp(18px, 1.55vw, 23px);
+    }
+
+    .okr-page[data-fit="micro"] .page-head.compact .page-subtitle,
+    .okr-page[data-fit="micro"] .metric-note {
+      font-size: 9px;
+      line-height: 1;
+    }
+
+    .okr-page[data-fit="micro"] .page-head.compact .page-stamp {
+      font-size: 8px;
+      line-height: 1.02;
+      max-width: 180px;
+      flex-basis: 180px;
+    }
+
+    .okr-page[data-fit="micro"] .okr-summary-ribbon,
+    .okr-page[data-fit="micro"] .okr-objective-wall {
+      gap: 3px;
+    }
+
+    .okr-page[data-fit="micro"] .okr-summary-card {
+      min-height: 54px;
+      padding: 6px 7px;
+      gap: 2px;
+    }
+
+    .okr-page[data-fit="micro"] .okr-summary-card .big-metric {
+      font-size: clamp(16px, 1.45vw, 22px);
+    }
+
+    .okr-page[data-fit="micro"] .okr-summary-card .big-metric.long-text {
+      font-size: clamp(11px, 0.96vw, 14px);
+      line-height: 1.02;
+    }
+
+    .okr-page[data-fit="micro"] .objective-detail-card {
+      padding: 6px;
+      gap: 2px;
+    }
+
+    .okr-page[data-fit="micro"] .objective-detail-title {
+      font-size: 11px;
+      line-height: 1.02;
+    }
+
+    .okr-page[data-fit="micro"] .objective-detail-meta {
+      font-size: 7px;
+      line-height: 0.98;
+    }
+
+    .okr-page[data-fit="micro"] .objective-mini-row,
+    .okr-page[data-fit="micro"] .okr-note-line {
+      display: none;
+    }
+
+    .okr-page[data-fit="micro"] .objective-kr-grid {
+      gap: 2px;
+    }
+
+    .okr-page[data-fit="micro"] .kr-detail {
+      padding: 3px;
+      gap: 1px;
+    }
+
+    .okr-page[data-fit="micro"] .kr-detail-name {
+      font-size: 7px;
+      line-height: 1;
+    }
+
+    .okr-page[data-fit="micro"] .kr-detail-meta {
+      font-size: 6px;
+      line-height: 0.98;
+    }
+
+    .okr-page[data-fit="micro"] .tone-pill {
+      min-height: 16px;
+      padding: 0 5px;
+      font-size: 7px;
+    }
+
+    .okr-page[data-fit="micro"] .bullet-track {
+      height: 6px;
+    }
+
     .delivery-page-grid {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       grid-template-rows: auto minmax(0, 1fr);
@@ -2051,6 +2148,227 @@
       font-size: 10px;
       line-height: 1.24;
       overflow-wrap: anywhere;
+    }
+
+    .delivery-lane[data-layout="grid-2"] .delivery-lane-list,
+    .delivery-lane[data-layout="grid-2-compact"] .delivery-lane-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .delivery-lane[data-layout="grid-2"] .delivery-card-row,
+    .delivery-lane[data-layout="grid-2-compact"] .delivery-card-row {
+      height: 100%;
+      padding: 7px 8px;
+      gap: 4px;
+    }
+
+    .delivery-lane[data-layout="grid-2"] .delivery-card-topline,
+    .delivery-lane[data-layout="grid-2-compact"] .delivery-card-topline {
+      align-items: flex-start;
+    }
+
+    .delivery-lane[data-layout="grid-2"] .delivery-card-title,
+    .delivery-lane[data-layout="grid-2-compact"] .delivery-card-title {
+      font-size: 11px;
+      line-height: 1.18;
+    }
+
+    .delivery-lane[data-layout="grid-2"] .delivery-card-owner,
+    .delivery-lane[data-layout="grid-2"] .delivery-card-id,
+    .delivery-lane[data-layout="grid-2"] .delivery-card-tasks,
+    .delivery-lane[data-layout="grid-2-compact"] .delivery-card-owner,
+    .delivery-lane[data-layout="grid-2-compact"] .delivery-card-id,
+    .delivery-lane[data-layout="grid-2-compact"] .delivery-card-tasks {
+      font-size: 9px;
+      line-height: 1.16;
+    }
+
+    .delivery-lane[data-layout="grid-2"] .tone-pill,
+    .delivery-lane[data-layout="grid-2-compact"] .tone-pill {
+      min-height: 22px;
+      padding: 0 8px;
+      font-size: 10px;
+    }
+
+    .delivery-page[data-fit="tight"] .page-head {
+      gap: 8px;
+    }
+
+    .delivery-page[data-fit="tight"] .page-title {
+      font-size: clamp(22px, 2vw, 30px);
+    }
+
+    .delivery-page[data-fit="tight"] .page-subtitle,
+    .delivery-page[data-fit="tight"] .page-stamp {
+      font-size: 11px;
+      line-height: 1.22;
+    }
+
+    .delivery-page[data-fit="tight"] .delivery-page-grid,
+    .delivery-page[data-fit="tight"] .delivery-summary-strip,
+    .delivery-page[data-fit="tight"] .delivery-board {
+      gap: 8px;
+    }
+
+    .delivery-page[data-fit="tight"] .delivery-summary-card {
+      min-height: 88px;
+      padding: 10px;
+      gap: 6px;
+    }
+
+    .delivery-page[data-fit="tight"] .delivery-summary-value {
+      font-size: clamp(34px, 3.5vw, 48px);
+    }
+
+    .delivery-page[data-fit="tight"] .stage-title,
+    .delivery-page[data-fit="tight"] .section-label {
+      font-size: 11px;
+      line-height: 1.1;
+    }
+
+    .delivery-page[data-fit="tight"] .stage-note {
+      font-size: 10px;
+      line-height: 1.14;
+    }
+
+    .delivery-page[data-fit="tight"] .delivery-lane {
+      padding: 10px;
+      gap: 8px;
+    }
+
+    .delivery-page[data-fit="tight"] .delivery-lane-title {
+      font-size: 16px;
+      line-height: 1.1;
+    }
+
+    .delivery-page[data-fit="tight"] .delivery-lane-badge {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .delivery-page[data-fit="tight"] .delivery-lane-list {
+      gap: 4px;
+    }
+
+    .delivery-page[data-fit="tight"] .delivery-card-row {
+      padding: 6px 8px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .delivery-page[data-fit="tight"] .delivery-card-title {
+      font-size: 11px;
+      line-height: 1.18;
+    }
+
+    .delivery-page[data-fit="tight"] .delivery-card-owner,
+    .delivery-page[data-fit="tight"] .delivery-card-id,
+    .delivery-page[data-fit="tight"] .delivery-card-tasks {
+      font-size: 9px;
+      line-height: 1.16;
+    }
+
+    .delivery-page[data-fit="tight"] .tone-pill {
+      min-height: 22px;
+      padding: 0 8px;
+      font-size: 10px;
+    }
+
+    .delivery-page[data-fit="ultra"] .page-head {
+      gap: 6px;
+    }
+
+    .delivery-page[data-fit="ultra"] .page-title {
+      font-size: clamp(21px, 1.9vw, 28px);
+      line-height: 1;
+    }
+
+    .delivery-page[data-fit="ultra"] .page-subtitle,
+    .delivery-page[data-fit="ultra"] .page-stamp {
+      font-size: 10px;
+      line-height: 1.16;
+    }
+
+    .delivery-page[data-fit="ultra"] .page-stamp {
+      max-width: 216px;
+      flex-basis: 216px;
+    }
+
+    .delivery-page[data-fit="ultra"] .delivery-page-grid,
+    .delivery-page[data-fit="ultra"] .delivery-summary-strip,
+    .delivery-page[data-fit="ultra"] .delivery-board {
+      gap: 6px;
+    }
+
+    .delivery-page[data-fit="ultra"] .delivery-summary-card {
+      min-height: 76px;
+      padding: 8px;
+      gap: 4px;
+    }
+
+    .delivery-page[data-fit="ultra"] .delivery-summary-value {
+      font-size: clamp(28px, 3vw, 40px);
+    }
+
+    .delivery-page[data-fit="ultra"] .stage-title,
+    .delivery-page[data-fit="ultra"] .section-label {
+      font-size: 10px;
+      line-height: 1.06;
+    }
+
+    .delivery-page[data-fit="ultra"] .stage-note {
+      font-size: 9px;
+      line-height: 1.12;
+    }
+
+    .delivery-page[data-fit="ultra"] .delivery-lane {
+      padding: 8px;
+      gap: 6px;
+    }
+
+    .delivery-page[data-fit="ultra"] .delivery-lane-title {
+      font-size: 14px;
+      line-height: 1.04;
+    }
+
+    .delivery-page[data-fit="ultra"] .delivery-lane-badge {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .delivery-page[data-fit="ultra"] .delivery-lane-list {
+      gap: 3px;
+    }
+
+    .delivery-page[data-fit="ultra"] .delivery-card-row,
+    .delivery-page[data-fit="ultra"] .delivery-lane[data-layout="grid-2"] .delivery-card-row,
+    .delivery-page[data-fit="ultra"] .delivery-lane[data-layout="grid-2-compact"] .delivery-card-row {
+      padding: 5px 6px;
+      border-radius: 9px;
+      gap: 3px;
+    }
+
+    .delivery-page[data-fit="ultra"] .delivery-card-title {
+      font-size: 10px;
+      line-height: 1.12;
+    }
+
+    .delivery-page[data-fit="ultra"] .delivery-card-owner,
+    .delivery-page[data-fit="ultra"] .delivery-card-id,
+    .delivery-page[data-fit="ultra"] .delivery-card-tasks {
+      font-size: 8.5px;
+      line-height: 1.1;
+    }
+
+    .delivery-page[data-fit="ultra"] .tone-pill {
+      min-height: 18px;
+      padding: 0 6px;
+      font-size: 9px;
     }
 
     .forecast-page-grid {
@@ -2192,8 +2510,8 @@
             </div>
           </div>
           <div class="footer-right">
-            <span id="snapshotLabel">LG 快照：2026-12-02 10:51</span>
-            <span id="okrSnapshotLabel">OKR 快照：2026-12-01 15:17（沿用）</span>
+            <span id="snapshotLabel">LG 快照：2026-12-09 10:14</span>
+            <span id="okrSnapshotLabel">OKR 快照：2026-12-09 10:14</span>
           </div>
         </div>
       </div>
@@ -2208,64 +2526,76 @@
       "name": "2-Sprint3",
       "status": "进行中",
       "range": "11月30日 - 12月11日",
-      "snapshot": "2026-12-02 10:51",
-      "remainingWorkdays": 7,
-      "elapsedWorkdays": 3,
+      "snapshot": "2026-12-09 10:14",
+      "remainingWorkdays": 2,
+      "elapsedWorkdays": 8,
       "totalWorkdays": 10,
       "taskCounts": {
-        "todo": 24,
-        "doing": 16,
-        "done": 10
+        "todo": 18,
+        "doing": 18,
+        "done": 54
       },
       "experimentCounts": {
-        "todo": 15,
-        "doing": 7,
+        "todo": 9,
+        "doing": 12,
         "verifying": 0,
-        "done": 0
+        "done": 1
       },
       "taskRate": {
-        "done": 10,
-        "total": 50,
-        "percent": 20.0
+        "done": 54,
+        "total": 90,
+        "percent": 60.0
       },
       "experimentRate": {
-        "done": 0,
+        "done": 1,
         "total": 22,
-        "percent": 0.0
+        "percent": 4.5
       },
       "forecast": {
-        "speedPerWorkday": 3.3,
-        "taskDoneForecast": 33.3,
-        "taskForecastPercent": 66.7,
-        "status": "无法达成",
-        "basis": "按任务完成数估算：截至 2026-12-02 已完成 10 项 / 3 个工作日，之后剩余 7 个完整工作日，假设速度和范围不变"
+        "speedPerWorkday": 6.8,
+        "taskDoneForecast": 67.5,
+        "taskForecastPercent": 75.0,
+        "status": "有风险",
+        "basis": "按任务完成数估算：截至 2026-12-09 已完成 54 项 / 8 个工作日，之后剩余 2 个完整工作日，假设速度和范围不变"
       },
-      "headline": "任务闭环率已回升到 20.0%，但按北京时间 2026-12-02 的工作日进度推算，Sprint 截止仍仅能完成约 33.3 / 50；实验验证位仍为 0，主线还是收口在途任务并把实验推进到验证。",
+      "headline": "任务闭环率已提升到 60.0%，但当前任务范围已扩到 90 项；按北京时间 2026-12-09 的工作日进度推算，Sprint 截止约完成 67.5 / 90，仅到 75.0%。实验验证位仍为 0，今天新增任务已经进场，主线仍是压缩在途并尽快把实验推到可验证。",
       "experiments": {
         "todo": [
           {
             "id": "19597",
             "title": "销售listing优化动作承接",
             "owner": "雯婧",
-            "tasks": "21041 优化共性反推 SQL、20273 调价队列、20274 复盘跟进"
+            "tasks": "21041 优化共性反推 SQL、20274 复盘跟进、21240 扩大覆盖量 SQL、20266 设计对照组方案"
           },
           {
-            "id": "19598",
-            "title": "延迟到货新品广告促进",
-            "owner": "姝璇",
-            "tasks": "20147 对照复盘、20138 生成 SQL 与投放文件"
-          },
-          {
-            "id": "19599",
-            "title": "新品重复词根投放",
-            "owner": "姝璇",
-            "tasks": "20222 确定对象、20229 词根规则、20265 手动补投、20267 看板跟踪"
+            "id": "19603",
+            "title": "低广告销售占比高销产品拉升",
+            "owner": "文莉",
+            "tasks": "20194 低占比原因分析、20195 制定产品池方案、20196 编写脚本、20197 制定回调方案"
           },
           {
             "id": "19600",
             "title": "新品承接迭代-v2",
             "owner": "泽玲",
-            "tasks": "20291 B0 手动方案、20292 B0 自动方案、20293 执行监控"
+            "tasks": "20293 执行&监控、20292 B0自动方案+脚本、20290 复盘+新品掉落重盘、20291 B0手动方案+脚本"
+          },
+          {
+            "id": "19604",
+            "title": "产品维度否定+拓词否定",
+            "owner": "蔚诺",
+            "tasks": "21033 盘点现有否定逻辑、21034 指定否定策略、21035 撰写 SQL 脚本"
+          },
+          {
+            "id": "19599",
+            "title": "新品重复词根投放",
+            "owner": "姝璇",
+            "tasks": "20222 确定对象、20229 词根规则、20250 提取重复词根、20265 手动补投、20267 看板跟踪"
+          },
+          {
+            "id": "19598",
+            "title": "延迟到货新品广告促进",
+            "owner": "姝璇",
+            "tasks": "20147 对照复盘、20110 自动广告延迟对比、20113 制定实验方案、20138 生成 SQL 与投放文件"
           }
         ],
         "doing": [
@@ -2273,120 +2603,150 @@
             "id": "19601",
             "title": "动态竞价-v7",
             "owner": "智强",
-            "tasks": "20804 debug gave 采样代码、20303 优化训推一致性"
+            "tasks": "21748 优化数据筛选代码、20804 debug gave 采样代码、20303 优化训推一致性"
           },
           {
             "id": "19602",
             "title": "选品闭环广告调整agent",
             "owner": "智强 / 亚柔 / 振辉",
-            "tasks": "多角色协同推进 agent 落地与投放闭环"
-          },
-          {
-            "id": "19603",
-            "title": "低广告销售占比高销产品拉升",
-            "owner": "文莉",
-            "tasks": "20194 高销产品广告低占比原因分析、20195-20197 跟进实验动作"
-          },
-          {
-            "id": "19604",
-            "title": "产品维度否定+拓词否定",
-            "owner": "振辉",
-            "tasks": "21033 盘点现有否定逻辑，21034-21035 补齐方案与执行"
+            "tasks": "21751 调整 agent 关键链路、21243 固定 SQL demo、21242 整理广告常用表关系"
           },
           {
             "id": "19605",
             "title": "投（自动手动）维度竞价覆盖刷新+价格段差异",
-            "owner": "亚柔",
-            "tasks": "20085/20055 进行中，20056/20058/20060/20062 待承接"
+            "owner": "亚柔 / 振辉",
+            "tasks": "20055/21056 盘点系统策略、20056/21057 前置分析、20058/20060/20062 推进投放范围调整"
           },
           {
-            "id": "17483",
-            "title": "受众+亚马逊prompt研究",
-            "owner": "姝璇",
-            "tasks": "20846 受众队列推送 + 系统调价策略兜底设置"
+            "id": "17490",
+            "title": "广告选品模型-v3",
+            "owner": "智强",
+            "tasks": "持续观察模型投放表现，并同步回填实验结论"
           },
           {
-            "id": "19600",
-            "title": "新品承接迭代-v2",
-            "owner": "泽玲",
-            "tasks": "20290 B0 手动&B0 自动 v1 调整复盘"
+            "id": "17491",
+            "title": "动态竞价模型-v5",
+            "owner": "智强",
+            "tasks": "继续跟踪模型效果，准备补充本轮观测结论"
+          },
+          {
+            "id": "17492",
+            "title": "外部词模型迭代-v2.1",
+            "owner": "智强",
+            "tasks": "继续观测迭代效果，并等待补充本轮回调结果"
           }
         ],
         "watching": [
           {
-            "id": "17482",
-            "title": "开启关闭广告策略调整",
-            "owner": "雯婧",
-            "tasks": "继续跟进广告活动开启关闭情况"
+            "id": "17495",
+            "title": "关键词/投放无效花费挖掘",
+            "owner": "振辉",
+            "tasks": "继续观测无效花费定位结果，并补充复盘结论"
+          },
+          {
+            "id": "17494",
+            "title": "5单维持撬动",
+            "owner": "蔚诺",
+            "tasks": "继续观测撬动结果，并补齐检查项与结论归档"
+          },
+          {
+            "id": "17493",
+            "title": "低广告表现产品激活",
+            "owner": "文莉",
+            "tasks": "继续观测激活效果，并准备补充实验复盘"
+          },
+          {
+            "id": "17489",
+            "title": "广告手动和销售手动共有词处理",
+            "owner": "泽玲",
+            "tasks": "21792 复盘，确认共有词处理效果并归档结论"
+          },
+          {
+            "id": "17487",
+            "title": "新老品词源扩充词海打法",
+            "owner": "姝璇 / 泽玲",
+            "tasks": "21783 复盘实验卡，确认扩充词海打法的保留条件"
+          },
+          {
+            "id": "17485",
+            "title": "老品挽回实验",
+            "owner": "亚柔",
+            "tasks": "继续观测回调结果，并补齐实验结论"
           },
           {
             "id": "17483",
             "title": "受众+亚马逊prompt研究",
-            "owner": "姝璇",
-            "tasks": "US 市场针对受众广告位已完成一轮探索，继续观测兜底效果"
+            "owner": "京伟",
+            "tasks": "20813 受众广告位现状探索、20846 受众队列推送+系统调价策略兜底设置"
+          },
+          {
+            "id": "17482",
+            "title": "开启关闭广告策略调整",
+            "owner": "雯婧",
+            "tasks": "20441 跟进广告活动开启关闭情况&复盘"
           }
         ]
       },
       "taskHighlights": {
         "todo": [
-          "20266 筛选可承接实验对象组并设计对照组方案",
-          "20291 B0 手动方案+脚本（关键词/ASIN 定向）",
-          "20292 B0 自动方案+脚本",
-          "21034 / 21035 产品维度否定与拓词否定方案补齐"
+          "21822 企业购看板完善，各脚本的串联",
+          "21634 新品系统策略配置",
+          "21577 eu节日产品B0手动无表现listing分析及动作",
+          "21756 eu系统节日&30+相关策略修改（结合旺季情况）"
         ],
         "doing": [
-          "20290 B0 手动&B0 自动 v1 调整复盘",
-          "20804 阅读并 debug gave 模型数据采样代码",
+          "21748 优化数据筛选代码，让 GAVE 模型只在近期有表现的数据上训练",
+          "21242 收集广告常用表建表语句、关联关系与示例 SQL",
           "21033 盘点现有否定逻辑及产品维度无效词",
-          "20846 受众队列推送 + 系统调价策略兜底设置"
+          "21792 广告手动和销售手动共有词处理复盘"
         ],
         "done": [
-          "20655 ASIN 汇总报告上线并串联原流程",
-          "20657 广告选品第二次 abTest 完成",
-          "20388 JP 11.30 新提报黑五 listing 开源",
-          "20971 外部词 v3 模型正式上线生产环境"
+          "21821 GB市场活动维度节流",
+          "21811 企业购投放ASIN汇总报告词",
+          "21810 GB市场圣诞产品手动开源",
+          "21807 GB市场节日&30+预算调整"
         ]
       },
       "risks": [
         {
           "level": "high",
-          "title": "任务速度仍追不上当前范围",
-          "detail": "截至 2026-12-02 已完成 10 / 50，按 3 个工作日速度外推，Sprint 截止仅约 33.3 / 50，预估完成 66.7%。"
+          "title": "任务速度仍低于当前范围要求",
+          "detail": "截至 2026-12-09 已完成 54 / 90，按 8 个工作日速度外推，Sprint 截止仅约 67.5 / 90，预估完成 75.0%，仍在风险边界。"
         },
         {
           "level": "high",
-          "title": "实验闭环尚未进入验证",
-          "detail": "实验卡未开始 15、进行中 7、验证中 0、已完成 0，实验主线还没走到可验收结论位。"
+          "title": "实验闭环仍未进入验证位",
+          "detail": "实验卡未开始 9、进行中 12、验证中 0、已完成 1，验证位仍为空，说明实验链路还没有稳定形成可判断是否有效的中间样本。"
         },
         {
           "level": "mid",
-          "title": "多条关键实验停在方案 / debug / 盘点阶段",
-          "detail": "新品承接、动态竞价、产品维度否定、竞价覆盖刷新等实验都还没有形成验证位，容易继续堆积在在途。"
+          "title": "继续观测项与推进项同时堆高",
+          "detail": "当前继续观测项已形成一整列，动态竞价、选品闭环 agent、竞价覆盖刷新等关键实验仍在推进中，容易出现结论输出滞后。"
         }
       ],
       "actions": [
         {
           "when": "now",
-          "title": "优先收口 16 个进行中任务",
-          "detail": "先推进 20290、20804、21033、20846 等已开工任务形成已完成，尽快把 20.0% 的任务闭环率继续抬升。"
+          "title": "先收口 18 个进行中任务",
+          "detail": "优先推进 21748、21242、21033、21792 等已开工任务形成已完成，先把任务闭环率从 60.0% 继续抬升。"
         },
         {
           "when": "now",
-          "title": "把 7 个进行中实验推到验证位",
-          "detail": "优先让新品承接迭代、动态竞价、选品闭环广告调整 agent、产品维度否定形成可验证结果，先点亮验证中列。"
+          "title": "把关键实验尽快推到验证位",
+          "detail": "优先让新品承接迭代、动态竞价、选品闭环广告调整 agent、产品维度否定、竞价覆盖刷新形成可验证结果，先点亮验证中列。"
         },
         {
           "when": "next",
-          "title": "继续观测项尽快转结论并回填 OKR",
-          "detail": "17482 与受众研究类实验要同步补齐结论归档；OKR 本次仍沿用 2026-12-01 已核实快照，不把旧值冒充成今天。"
+          "title": "继续观测项同步补结论并回填 OKR",
+          "detail": "17495、17494、17493、17489、17487、17485、17483、17482 等继续观测项要同步补齐结果归档；本次 OKR 以 2026-12-09 10:14 文档快照刷新展示。"
         }
       ]
     },
     "okr": {
       "docTitle": "GST4 Sprint评审模板-11-12月",
       "sheet": "OKR",
-      "snapshot": "2026-12-01 15:17（沿用）",
-      "note": "2026-12-02 在钉钉页仅确认文档最近编辑为 12-01，未抽取到新的完整 KR 文本；本次继续沿用 2026-12-01 15:17 已核实快照，并保留缺失字段。",
+      "snapshot": "2026-12-09 10:14",
+      "note": "2026-12-09 已再次确认文档最近编辑时间为今天 10:14；本次按今天快照刷新展示与布局。O6、O7 已补入，仍有未完整抽取字段保留待补标记，不把缺口硬算成整体预测。",
       "forecast": "数据不足，无法预估",
       "objectives": [
         {
@@ -2549,6 +2909,62 @@
               "note": "文档可见末尾值：1% / 100% / 125%"
             }
           ]
+        },
+        {
+          "id": "O6",
+          "title": "提升价值流迭代的交付质量",
+          "span": 4,
+          "krs": [
+            {
+              "name": "当期内实现规模化实验卡数量",
+              "target": "4",
+              "latest": "3",
+              "rate": "50%",
+              "note": "正向指标，文档可见序列：2 / 0 / 3 / 3"
+            },
+            {
+              "name": "延误实验卡数量占比",
+              "target": "10%",
+              "latest": "5%",
+              "rate": "150%",
+              "note": "负向指标，文档可见序列：20% / 0% / 5% / 0.05"
+            }
+          ]
+        },
+        {
+          "id": "O7",
+          "title": "降低店铺运营操作风险",
+          "span": 12,
+          "krs": [
+            {
+              "name": "重大事故次数 0 次（基于重大事故的定义）",
+              "target": "0",
+              "latest": "0",
+              "rate": "无法计算",
+              "note": "负向指标，目标阈值为 0；文档当前可见值为 0。"
+            },
+            {
+              "name": "损失不超 10W（listing 数量不超过 60W、作业工时不超过 1000 人时）",
+              "target": "未完整提取",
+              "latest": "0",
+              "rate": "未完整提取",
+              "note": "负向指标；文档截图可见当前值为 0，但目标列在截屏中未完整露出，先保留待补。"
+            },
+            {
+              "name": "事故发现时效不超过 24 小时",
+              "target": "24",
+              "latest": "未提取到",
+              "rate": "未提取到",
+              "note": "负向指标；文档已确认存在该 KR，但当前截取视窗未完整返回最新值。"
+            },
+            {
+              "name": "回退处理时效不超过 48 小时",
+              "target": "48",
+              "latest": "未提取到",
+              "rate": "未提取到",
+              "note": "负向指标；文档已确认存在该 KR，但当前截取视窗未完整返回最新值。"
+            }
+          ]
         }
       ]
     },
@@ -2652,9 +3068,15 @@
     }
 
     function objectiveGridSpan(index, total, objective) {
+      if (objective.span >= 12) return 12;
       if (total === 5) {
         if (objective.krs.length >= 6) return 12;
         return 6;
+      }
+      if (total >= 7) {
+        if (objective.krs.length >= 7) return 12;
+        if (objective.krs.length >= 5 || objective.span >= 6) return 6;
+        return 4;
       }
       return objective.span >= 6 ? 6 : 4;
     }
@@ -2662,7 +3084,9 @@
     function objectiveGridCols(index, total, objective) {
       const span = objectiveGridSpan(index, total, objective);
       if (span >= 12 && objective.krs.length >= 9) return 4;
+      if (span >= 12 && objective.krs.length >= 7) return 3;
       if (span >= 12 && objective.krs.length >= 6) return 3;
+      if (span >= 12 && objective.krs.length >= 4) return 2;
       if (span >= 6 && objective.krs.length >= 5) return 2;
       if (span >= 6 && objective.krs.length >= 3 && objective.krs.length <= 4) return 2;
       return 1;
@@ -2671,6 +3095,9 @@
     function objectiveDensity(index, total, objective) {
       const span = objectiveGridSpan(index, total, objective);
       const longTitle = objective.title.replace(/\s+/g, "").length >= 16;
+      if (objective.krs.length >= 7) return "ultra";
+      if (total >= 7 && span >= 12) return "dense";
+      if (total >= 7 && (objective.krs.length >= 3 || longTitle)) return "dense";
       if (span >= 12 && objective.krs.length >= 6) return "dense";
       if (objective.krs.length >= 6) return "ultra";
       if (span <= 4 || objective.krs.length >= 4 || longTitle) return "dense";
@@ -2679,6 +3106,14 @@
 
     function renderSignalItems(items, subtle = false) {
       return items.map((item) => `<div class="signal-item${subtle ? " subtle" : ""}">${escapeHtml(item)}</div>`).join("");
+    }
+
+    function deliveryLaneLayout(kind, items, extraCards = 0) {
+      const visibleCount = items.length + extraCards;
+      if (visibleCount >= 10) return "grid-2-compact";
+      if (kind === "watching" && visibleCount >= 8) return "grid-2";
+      if (visibleCount >= 9) return "grid-2";
+      return "stack";
     }
 
     function renderDeliveryCards(items, tone, label) {
@@ -3123,11 +3558,14 @@
 
     function renderDeliveryPage() {
       const { sprint } = state.data;
+      const doneNote = sprint.experimentCounts.done > 0
+        ? `已有 ${sprint.experimentCounts.done} 张实验完成，但验证位仍需补齐中间样本。`
+        : "当前尚未形成完成样本";
       const stages = [
         { title: "未开始", value: sprint.experimentCounts.todo, note: "还在方案、对象筛选、脚本准备", tone: "bad" },
         { title: "进行中", value: sprint.experimentCounts.doing, note: "需要推进到可验证，不要长期停留", tone: "warn" },
         { title: "验证中", value: sprint.experimentCounts.verifying, note: "这里是闭环前的关键位置", tone: "info" },
-        { title: "已完成", value: sprint.experimentCounts.done, note: "当前尚未形成完成样本", tone: "good" }
+        { title: "已完成", value: sprint.experimentCounts.done, note: doneNote, tone: "good" }
       ];
       const watchLanePrefix = sprint.experimentCounts.verifying === 0 ? `
         <div class="delivery-card-row">
@@ -3136,12 +3574,15 @@
             ${renderPill("需要补验证", "info")}
           </div>
           <div class="delivery-card-title">验证位当前为空</div>
-          <div class="delivery-card-tasks">这意味着实验链路还没走到“可判断是否有效”的阶段。</div>
+          <div class="delivery-card-tasks">这意味着实验链路还没稳定形成“可判断是否有效”的中间样本，已完成实验也需要补齐验证闭环。</div>
         </div>
       ` : "";
+      const todoLayout = deliveryLaneLayout("todo", sprint.experiments.todo);
+      const doingLayout = deliveryLaneLayout("doing", sprint.experiments.doing);
+      const watchingLayout = deliveryLaneLayout("watching", sprint.experiments.watching, sprint.experimentCounts.verifying === 0 ? 1 : 0);
 
       return `
-        <section class="page">
+        <section class="page delivery-page" data-fit="base">
           <div class="page-inner">
           <div class="page-head">
             <div>
@@ -3166,7 +3607,7 @@
               `).join("")}
             </div>
             <div class="delivery-board">
-              <div class="card delivery-lane">
+              <div class="card delivery-lane" data-layout="${todoLayout}">
                 <div class="delivery-lane-head">
                   <div>
                     <div class="section-label">待启动实验</div>
@@ -3176,7 +3617,7 @@
                 </div>
                 <div class="delivery-lane-list">${renderDeliveryCards(sprint.experiments.todo, "bad", "待启动")}</div>
               </div>
-              <div class="card delivery-lane soft">
+              <div class="card delivery-lane soft" data-layout="${doingLayout}">
                 <div class="delivery-lane-head">
                   <div>
                     <div class="section-label">本轮重点</div>
@@ -3186,7 +3627,7 @@
                 </div>
                 <div class="delivery-lane-list">${renderDeliveryCards(sprint.experiments.doing, "warn", "推进中")}</div>
               </div>
-              <div class="card delivery-lane">
+              <div class="card delivery-lane" data-layout="${watchingLayout}">
                 <div class="delivery-lane-head">
                   <div>
                     <div class="section-label">需要结论</div>
@@ -3314,7 +3755,7 @@
         page.classList.toggle("active", index === state.pageIndex);
         if (index !== state.pageIndex) page.classList.remove(...transitionClasses);
       });
-      fitOkrLayout();
+      fitPageLayouts();
       state.pageStartedAt = Date.now();
       syncLabels();
     }
@@ -3332,12 +3773,41 @@
     function fitOkrLayout() {
       const okrPage = document.querySelector(".okr-page");
       if (!okrPage) return;
-      const fitLevels = ["base", "tight", "ultra"];
+      const fitLevels = ["base", "tight", "ultra", "micro"];
       for (const fit of fitLevels) {
         okrPage.dataset.fit = fit;
         void okrPage.offsetHeight;
         if (okrOverflowScore(okrPage) <= 1) break;
       }
+    }
+
+    function deliveryOverflowScore(page) {
+      const inner = page.querySelector(".page-inner");
+      const board = page.querySelector(".delivery-board");
+      if (!inner || !board) return 0;
+      const pageOverflow = Math.max(0, inner.scrollHeight - inner.clientHeight);
+      const boardOverflow = Math.max(0, board.scrollHeight - board.clientHeight);
+      const laneOverflow = Array.from(page.querySelectorAll(".delivery-lane-list"))
+        .reduce((max, lane) => Math.max(max, Math.max(0, lane.scrollHeight - lane.clientHeight)), 0);
+      const clippedCard = Array.from(page.querySelectorAll(".delivery-card-row"))
+        .some((card) => card.scrollHeight - card.clientHeight > 1);
+      return Math.max(pageOverflow, boardOverflow, laneOverflow, clippedCard ? 2 : 0);
+    }
+
+    function fitDeliveryLayout() {
+      const deliveryPage = document.querySelector(".delivery-page");
+      if (!deliveryPage) return;
+      const fitLevels = ["base", "tight", "ultra"];
+      for (const fit of fitLevels) {
+        deliveryPage.dataset.fit = fit;
+        void deliveryPage.offsetHeight;
+        if (deliveryOverflowScore(deliveryPage) <= 1) break;
+      }
+    }
+
+    function fitPageLayouts() {
+      fitOkrLayout();
+      fitDeliveryLayout();
     }
 
     function syncLabels() {
@@ -3388,7 +3858,7 @@
       const stageHeight = Number(getComputedStyle(root).getPropertyValue("--stage-height")) || 1080;
       const scale = Math.min(window.innerWidth / stageWidth, window.innerHeight / stageHeight);
       root.style.setProperty("--stage-scale", Math.max(scale, 0.1).toFixed(4));
-      fitOkrLayout();
+      fitPageLayouts();
     }
 
     function updateCountdown() {
