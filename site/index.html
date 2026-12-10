@@ -66,10 +66,10 @@
       inset: 0 auto auto 0;
       width: calc(var(--stage-width) * 1px);
       height: calc(var(--stage-height) * 1px);
-      padding: 8px 8px 6px;
+      padding: 6px 6px 4px;
       display: grid;
       grid-template-rows: auto 1fr auto;
-      gap: 6px;
+      gap: 4px;
       transform: scale(var(--stage-scale));
       transform-origin: top left;
     }
@@ -181,7 +181,7 @@
     .page {
       position: absolute;
       inset: 0;
-      padding: 8px 10px 6px;
+      padding: 6px 8px 4px;
       opacity: 0;
       pointer-events: none;
       transform-origin: center center;
@@ -211,7 +211,7 @@
       height: 100%;
       display: grid;
       grid-template-rows: auto minmax(0, 1fr);
-      gap: 6px;
+      gap: 4px;
       min-height: 0;
     }
 
@@ -289,7 +289,7 @@
     .panel-grid {
       min-height: 0;
       display: grid;
-      gap: 10px;
+      gap: 8px;
     }
 
     .overview-grid {
@@ -312,11 +312,11 @@
       border-radius: 14px;
       border: 1px solid var(--line);
       background: var(--panel);
-      padding: 12px;
+      padding: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .card.soft {
@@ -1464,37 +1464,37 @@
     .okr-page-grid {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       grid-template-rows: auto minmax(0, 1fr);
-      gap: 6px;
+      gap: 4px;
     }
 
     .okr-summary-ribbon {
       grid-column: 1 / -1;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
+      gap: 4px;
     }
 
     .okr-summary-card {
-      min-height: 74px;
-      padding: 10px 11px;
-      gap: 5px;
+      min-height: 60px;
+      padding: 7px 8px;
+      gap: 3px;
       justify-content: space-between;
     }
 
     .okr-summary-card .big-metric {
-      font-size: clamp(22px, 2.05vw, 34px);
+      font-size: clamp(21px, 1.85vw, 30px);
     }
 
     .okr-summary-card .big-metric.long-text {
-      font-size: clamp(15px, 1.28vw, 20px);
-      line-height: 1.14;
+      font-size: clamp(13px, 1.05vw, 16px);
+      line-height: 1.05;
     }
 
     .okr-objective-wall {
       grid-column: 1 / -1;
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 6px;
+      gap: 5px;
       min-height: 0;
       align-content: stretch;
       grid-auto-flow: dense;
@@ -1504,17 +1504,17 @@
       display: grid;
       grid-auto-rows: max-content;
       align-content: start;
-      gap: 6px;
+      gap: 4px;
       min-height: 0;
-      padding: 10px;
+      padding: 8px;
     }
 
     .objective-detail-card[data-density="dense"] {
-      gap: 5px;
+      gap: 4px;
     }
 
     .objective-detail-card[data-density="ultra"] {
-      gap: 4px;
+      gap: 3px;
     }
 
     .objective-detail-card[data-span="3"] { grid-column: span 3; }
@@ -1524,10 +1524,14 @@
     .objective-detail-card[data-span="7"] { grid-column: span 7; }
     .objective-detail-card[data-span="12"] { grid-column: 1 / -1; }
 
+    .objective-detail-card[data-objective-id="O3"] {
+      min-height: 236px;
+    }
+
     .objective-detail-head {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       align-items: flex-start;
       flex-wrap: wrap;
     }
@@ -1540,60 +1544,60 @@
 
     .objective-detail-copy {
       display: grid;
-      gap: 2px;
+      gap: 1px;
       min-width: 0;
     }
 
     .objective-detail-title {
-      font-size: 15px;
-      line-height: 1.12;
+      font-size: 13px;
+      line-height: 1.08;
       font-weight: 700;
       overflow-wrap: anywhere;
     }
 
     .objective-detail-card[data-density="dense"] .objective-detail-title {
-      font-size: 14px;
-      line-height: 1.1;
+      font-size: 13px;
+      line-height: 1.06;
     }
 
     .objective-detail-card[data-density="ultra"] .objective-detail-title {
-      font-size: 13px;
-      line-height: 1.08;
+      font-size: 12px;
+      line-height: 1.04;
     }
 
     .objective-detail-meta {
       color: var(--muted);
-      font-size: 10px;
-      line-height: 1.18;
+      font-size: 8px;
+      line-height: 1.08;
       overflow-wrap: anywhere;
     }
 
     .objective-detail-card[data-density="dense"] .objective-detail-meta {
-      font-size: 9px;
-      line-height: 1.12;
+      font-size: 8px;
+      line-height: 1.05;
     }
 
     .objective-detail-card[data-density="ultra"] .objective-detail-meta {
       font-size: 8px;
-      line-height: 1.08;
+      line-height: 1;
     }
 
     .objective-mini-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px;
-    }
-
-    .objective-detail-card[data-density="dense"] .objective-mini-row {
-      gap: 4px;
-    }
-
-    .objective-detail-card[data-density="ultra"] .objective-mini-row {
       gap: 3px;
     }
 
+    .objective-detail-card[data-density="dense"] .objective-mini-row {
+      gap: 3px;
+    }
+
+    .objective-detail-card[data-density="ultra"] .objective-mini-row {
+      gap: 2px;
+    }
+
     .objective-mini-cell {
-      padding: 5px 7px;
+      padding: 3px 5px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.05);
@@ -1602,48 +1606,48 @@
     }
 
     .objective-detail-card[data-density="dense"] .objective-mini-cell {
-      padding: 4px 6px;
+      padding: 3px 5px;
     }
 
     .objective-detail-card[data-density="ultra"] .objective-mini-cell {
-      padding: 4px 5px;
+      padding: 3px 4px;
     }
 
     .objective-mini-label {
       color: var(--muted);
-      font-size: 9px;
+      font-size: 8px;
       line-height: 1.05;
       text-transform: uppercase;
     }
 
     .objective-mini-value {
-      font-size: 15px;
+      font-size: 12px;
       line-height: 1.02;
       font-weight: 700;
     }
 
     .objective-detail-card[data-density="dense"] .objective-mini-value {
-      font-size: 14px;
+      font-size: 12px;
     }
 
     .objective-detail-card[data-density="ultra"] .objective-mini-value {
-      font-size: 13px;
+      font-size: 11px;
     }
 
     .objective-kr-grid {
       display: grid;
       grid-auto-rows: max-content;
-      gap: 4px;
+      gap: 3px;
       min-height: 0;
       align-content: start;
     }
 
     .objective-kr-grid[data-density="dense"] {
-      gap: 4px;
+      gap: 3px;
     }
 
     .objective-kr-grid[data-density="ultra"] {
-      gap: 3px;
+      gap: 2px;
     }
 
     .objective-kr-grid[data-cols="2"] {
@@ -1686,92 +1690,88 @@
     }
 
     .kr-detail {
-      padding: 6px 7px;
+      padding: 4px 5px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.05);
       display: grid;
-      gap: 3px;
+      gap: 2px;
       min-height: 0;
     }
 
     .objective-kr-grid[data-density="dense"] .kr-detail {
-      padding: 5px 6px;
-      gap: 3px;
+      padding: 4px 5px;
+      gap: 2px;
     }
 
     .objective-kr-grid[data-density="ultra"] .kr-detail {
-      padding: 4px 5px;
-      gap: 2px;
+      padding: 3px 4px;
+      gap: 1px;
     }
 
     .kr-detail-top {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 4px;
+      gap: 3px;
       align-items: flex-start;
     }
 
     .objective-kr-grid[data-density="dense"] .kr-detail-top {
-      gap: 4px;
-    }
-
-    .objective-kr-grid[data-density="ultra"] .kr-detail-top {
       gap: 3px;
     }
 
+    .objective-kr-grid[data-density="ultra"] .kr-detail-top {
+      gap: 2px;
+    }
+
     .kr-detail-name {
-      font-size: 10px;
-      line-height: 1.14;
+      font-size: 8px;
+      line-height: 1.05;
       font-weight: 600;
       min-width: 0;
       display: -webkit-box;
       -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       overflow: hidden;
       overflow-wrap: anywhere;
     }
 
     .objective-kr-grid[data-density="dense"] .kr-detail-name {
-      font-size: 9px;
-      line-height: 1.08;
-    }
-
-    .objective-kr-grid[data-density="ultra"] .kr-detail-name {
       font-size: 8px;
       line-height: 1.04;
     }
 
+    .objective-kr-grid[data-density="ultra"] .kr-detail-name {
+      font-size: 7px;
+      line-height: 1.02;
+    }
+
     .kr-detail-meta {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px 8px;
       color: var(--muted);
-      font-size: 8px;
-      line-height: 1.08;
+      font-size: 7px;
+      line-height: 1.02;
       overflow-wrap: anywhere;
     }
 
     .objective-kr-grid[data-density="dense"] .kr-detail-meta {
-      gap: 2px 4px;
+      gap: 1px 7px;
       font-size: 7px;
-      line-height: 1.04;
+      line-height: 1.02;
     }
 
     .objective-kr-grid[data-density="ultra"] .kr-detail-meta {
-      gap: 1px 3px;
-      font-size: 7px;
+      gap: 1px 6px;
+      font-size: 6px;
       line-height: 1;
     }
 
     .kr-detail-meta span {
       min-width: 0;
+      white-space: nowrap;
       overflow-wrap: anywhere;
-    }
-
-    .objective-kr-grid[data-cols="2"] .kr-detail-meta {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2px 6px;
     }
 
     .objective-detail-card .tone-pill {
@@ -1779,60 +1779,61 @@
     }
 
     .objective-detail-card[data-density="dense"] .tone-pill {
-      min-height: 26px;
-      padding: 0 10px;
-      font-size: 11px;
+      min-height: 22px;
+      padding: 0 8px;
+      font-size: 9px;
     }
 
     .objective-detail-card[data-density="ultra"] .tone-pill {
-      min-height: 24px;
-      padding: 0 9px;
-      font-size: 10px;
+      min-height: 20px;
+      padding: 0 7px;
+      font-size: 8px;
     }
 
     .objective-kr-grid[data-density="dense"] .tone-pill {
-      min-height: 22px;
-      padding: 0 8px;
-      font-size: 10px;
+      min-height: 18px;
+      padding: 0 6px;
+      font-size: 8px;
     }
 
     .objective-kr-grid[data-density="ultra"] .tone-pill {
-      min-height: 20px;
-      padding: 0 7px;
-      font-size: 9px;
+      min-height: 17px;
+      padding: 0 5px;
+      font-size: 7px;
     }
 
     .okr-note-line {
       color: var(--muted);
-      font-size: 9px;
-      line-height: 1.1;
+      font-size: 8px;
+      line-height: 1.04;
       padding-top: 0;
       overflow-wrap: anywhere;
     }
 
     .objective-detail-card[data-density="ultra"] .okr-note-line {
-      font-size: 8px;
+      font-size: 7px;
       line-height: 1.02;
       padding-top: 0;
     }
 
     .okr-page[data-fit="tight"] .okr-summary-ribbon,
-    .okr-page[data-fit="ultra"] .okr-summary-ribbon {
+    .okr-page[data-fit="ultra"] .okr-summary-ribbon,
+    .okr-page[data-fit="micro"] .okr-summary-ribbon {
       gap: 4px;
     }
 
     .okr-page[data-fit="tight"] .okr-summary-card {
-      min-height: 68px;
-      padding: 9px 10px;
-      gap: 4px;
+      min-height: 56px;
+      padding: 7px 8px;
+      gap: 3px;
     }
 
     .okr-page[data-fit="tight"] .okr-summary-card .big-metric {
-      font-size: clamp(20px, 1.85vw, 30px);
+      font-size: clamp(19px, 1.6vw, 26px);
     }
 
     .okr-page[data-fit="tight"] .okr-summary-card .big-metric.long-text {
-      font-size: clamp(14px, 1.18vw, 18px);
+      font-size: clamp(12px, 0.98vw, 15px);
     }
 
     .okr-page[data-fit="tight"] .metric-note,
@@ -1842,7 +1843,7 @@
     }
 
     .okr-page[data-fit="tight"] .objective-detail-card {
-      padding: 9px;
+      padding: 7px;
       gap: 4px;
     }
 
@@ -1857,7 +1858,7 @@
     }
 
     .okr-page[data-fit="tight"] .bullet-track {
-      height: 8px;
+      height: 7px;
     }
 
     .okr-page[data-fit="ultra"] .page-head.compact {
@@ -1882,22 +1883,22 @@
     }
 
     .okr-page[data-fit="ultra"] .okr-summary-card {
-      min-height: 62px;
-      padding: 8px 9px;
+      min-height: 54px;
+      padding: 7px 8px;
       gap: 3px;
     }
 
     .okr-page[data-fit="ultra"] .okr-summary-card .big-metric {
-      font-size: clamp(18px, 1.65vw, 26px);
+      font-size: clamp(18px, 1.45vw, 24px);
     }
 
     .okr-page[data-fit="ultra"] .okr-summary-card .big-metric.long-text {
-      font-size: clamp(13px, 1.05vw, 16px);
+      font-size: clamp(11px, 0.9vw, 14px);
       line-height: 1.04;
     }
 
     .okr-page[data-fit="ultra"] .objective-detail-card {
-      padding: 8px;
+      padding: 7px;
       gap: 3px;
     }
 
@@ -1919,33 +1920,33 @@
 
     .okr-page[data-fit="ultra"] .objective-mini-cell,
     .okr-page[data-fit="ultra"] .kr-detail {
-      padding: 4px;
+      padding: 3px 4px;
       gap: 1px;
     }
 
     .okr-page[data-fit="ultra"] .objective-mini-label,
     .okr-page[data-fit="ultra"] .kr-detail-meta {
-      font-size: 7px;
+      font-size: 6px;
       line-height: 1;
     }
 
     .okr-page[data-fit="ultra"] .objective-mini-value {
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .okr-page[data-fit="ultra"] .kr-detail-name {
-      font-size: 8px;
+      font-size: 7px;
       line-height: 1.02;
     }
 
     .okr-page[data-fit="ultra"] .tone-pill {
-      min-height: 18px;
-      padding: 0 6px;
+      min-height: 16px;
+      padding: 0 5px;
       font-size: 8px;
     }
 
     .okr-page[data-fit="ultra"] .bullet-track {
-      height: 7px;
+      height: 6px;
     }
 
     .okr-page[data-fit="micro"] .page-head.compact {
@@ -2035,7 +2036,35 @@
     }
 
     .okr-page[data-fit="micro"] .bullet-track {
-      height: 6px;
+      height: 5px;
+    }
+
+    .objective-detail-card[data-objective-id="O3"] .objective-kr-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3px;
+    }
+
+    .objective-detail-card[data-objective-id="O3"] .kr-detail {
+      min-height: 0;
+    }
+
+    .objective-detail-card[data-objective-id="O3"] .kr-detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px 7px;
+    }
+
+    .objective-detail-card[data-objective-id="O3"] .kr-detail-name {
+      -webkit-line-clamp: 2;
+    }
+
+    .okr-page[data-fit="ultra"] .objective-detail-card[data-objective-id="O3"],
+    .okr-page[data-fit="micro"] .objective-detail-card[data-objective-id="O3"] {
+      min-height: 0;
+    }
+
+    .okr-page[data-fit="micro"] .objective-detail-card[data-objective-id="O3"] .objective-kr-grid {
+      gap: 2px;
     }
 
     .delivery-page-grid {
@@ -2510,8 +2539,8 @@
             </div>
           </div>
           <div class="footer-right">
-            <span id="snapshotLabel">LG 快照：2026-12-09 10:14</span>
-            <span id="okrSnapshotLabel">OKR 快照：2026-12-09 10:14</span>
+            <span id="snapshotLabel">LG 快照：2026-12-10 10:32</span>
+            <span id="okrSnapshotLabel">OKR 快照：2026-12-10 10:08</span>
           </div>
         </div>
       </div>
@@ -2526,39 +2555,39 @@
       "name": "2-Sprint3",
       "status": "进行中",
       "range": "11月30日 - 12月11日",
-      "snapshot": "2026-12-09 10:14",
-      "remainingWorkdays": 2,
-      "elapsedWorkdays": 8,
+      "snapshot": "2026-12-10 10:32",
+      "remainingWorkdays": 1,
+      "elapsedWorkdays": 9,
       "totalWorkdays": 10,
       "taskCounts": {
-        "todo": 18,
-        "doing": 18,
-        "done": 54
+        "todo": 12,
+        "doing": 21,
+        "done": 59
       },
       "experimentCounts": {
-        "todo": 9,
+        "todo": 7,
         "doing": 12,
         "verifying": 0,
-        "done": 1
+        "done": 5
       },
       "taskRate": {
-        "done": 54,
-        "total": 90,
-        "percent": 60.0
+        "done": 59,
+        "total": 92,
+        "percent": 64.1
       },
       "experimentRate": {
-        "done": 1,
-        "total": 22,
-        "percent": 4.5
+        "done": 5,
+        "total": 24,
+        "percent": 20.8
       },
       "forecast": {
-        "speedPerWorkday": 6.8,
-        "taskDoneForecast": 67.5,
-        "taskForecastPercent": 75.0,
-        "status": "有风险",
-        "basis": "按任务完成数估算：截至 2026-12-09 已完成 54 项 / 8 个工作日，之后剩余 2 个完整工作日，假设速度和范围不变"
+        "speedPerWorkday": 6.6,
+        "taskDoneForecast": 65.6,
+        "taskForecastPercent": 71.3,
+        "status": "无法达成",
+        "basis": "按任务完成数估算：截至 2026-12-10 已完成 59 项 / 9 个工作日，之后剩余 1 个完整工作日，假设速度和范围不变"
       },
-      "headline": "任务闭环率已提升到 60.0%，但当前任务范围已扩到 90 项；按北京时间 2026-12-09 的工作日进度推算，Sprint 截止约完成 67.5 / 90，仅到 75.0%。实验验证位仍为 0，今天新增任务已经进场，主线仍是压缩在途并尽快把实验推到可验证。",
+      "headline": "任务闭环率今天已到 64.1%，但当前任务范围也扩大到 92 项；按北京时间 2026-12-10 的工作日进度推算，Sprint 截止约完成 65.6 / 92，仅到 71.3%。实验验证位仍为 0，虽然实验已完成 5 张，但主线仍是先压缩 33 项在途任务，并尽快把关键实验推进到可验证。",
       "experiments": {
         "todo": [
           {
@@ -2586,10 +2615,16 @@
             "tasks": "21033 盘点现有否定逻辑、21034 指定否定策略、21035 撰写 SQL 脚本"
           },
           {
+            "id": "21845",
+            "title": "新品旺季撬动",
+            "owner": "姝璇",
+            "tasks": "结合旺季窗口确认实验对象、策略口径与推进节奏，补齐本轮撬动动作"
+          },
+          {
             "id": "19599",
             "title": "新品重复词根投放",
             "owner": "姝璇",
-            "tasks": "20222 确定对象、20229 词根规则、20250 提取重复词根、20265 手动补投、20267 看板跟踪"
+            "tasks": "20222 确定对象、20229 词根规则、20250 提取重复词根、20265 手动补投、20267 看板跟踪；当前存在阻塞"
           },
           {
             "id": "19598",
@@ -2603,25 +2638,27 @@
             "id": "19601",
             "title": "动态竞价-v7",
             "owner": "智强",
-            "tasks": "21748 优化数据筛选代码、20804 debug gave 采样代码、20303 优化训推一致性"
+            "tasks": "21748 优化数据筛选代码、20804 debug gave 采样代码、20303 优化训推一致性、21901 补充链路校验"
           },
           {
             "id": "19602",
             "title": "选品闭环广告调整agent",
             "owner": "智强 / 亚柔 / 振辉",
-            "tasks": "21751 调整 agent 关键链路、21243 固定 SQL demo、21242 整理广告常用表关系"
+            "tasks": "21751 调整 agent 关键链路、21858 整理 SQL 字段描述、21243 固定 SQL demo、21242 整理广告常用表关系"
           },
           {
             "id": "19605",
             "title": "投（自动手动）维度竞价覆盖刷新+价格段差异",
             "owner": "亚柔 / 振辉",
-            "tasks": "20055/21056 盘点系统策略、20056/21057 前置分析、20058/20060/20062 推进投放范围调整"
-          },
+            "tasks": "20058、20055、21056、20085、20056、21623、21057 持续推进投放范围与价格段差异调整"
+          }
+        ],
+        "watching": [
           {
             "id": "17490",
             "title": "广告选品模型-v3",
             "owner": "智强",
-            "tasks": "持续观察模型投放表现，并同步回填实验结论"
+            "tasks": "继续观察模型投放表现，并同步回填实验结论"
           },
           {
             "id": "17491",
@@ -2634,9 +2671,7 @@
             "title": "外部词模型迭代-v2.1",
             "owner": "智强",
             "tasks": "继续观测迭代效果，并等待补充本轮回调结果"
-          }
-        ],
-        "watching": [
+          },
           {
             "id": "17495",
             "title": "关键词/投放无效花费挖掘",
@@ -2690,15 +2725,15 @@
       "taskHighlights": {
         "todo": [
           "21822 企业购看板完善，各脚本的串联",
-          "21634 新品系统策略配置",
+          "21634 节日产品系统策略修改配置",
           "21577 eu节日产品B0手动无表现listing分析及动作",
           "21756 eu系统节日&30+相关策略修改（结合旺季情况）"
         ],
         "doing": [
           "21748 优化数据筛选代码，让 GAVE 模型只在近期有表现的数据上训练",
-          "21242 收集广告常用表建表语句、关联关系与示例 SQL",
-          "21033 盘点现有否定逻辑及产品维度无效词",
-          "21792 广告手动和销售手动共有词处理复盘"
+          "21751 基于业务思路配合调整 agent 关键链路",
+          "21858 整理 agent 所需的 SQL 字段描述与基本口径",
+          "21033 盘点现有否定逻辑以及产品维度无效词情况"
         ],
         "done": [
           "21821 GB市场活动维度节流",
@@ -2711,42 +2746,42 @@
         {
           "level": "high",
           "title": "任务速度仍低于当前范围要求",
-          "detail": "截至 2026-12-09 已完成 54 / 90，按 8 个工作日速度外推，Sprint 截止仅约 67.5 / 90，预估完成 75.0%，仍在风险边界。"
+          "detail": "截至 2026-12-10 已完成 59 / 92，按 9 个工作日速度外推，Sprint 截止仅约 65.6 / 92，预估完成 71.3%，当前已经落到“无法达成”区间。"
         },
         {
           "level": "high",
           "title": "实验闭环仍未进入验证位",
-          "detail": "实验卡未开始 9、进行中 12、验证中 0、已完成 1，验证位仍为空，说明实验链路还没有稳定形成可判断是否有效的中间样本。"
+          "detail": "实验卡未开始 7、进行中 12、验证中 0、已完成 5，验证位仍为空，说明虽然已有实验结项，但中间验证链路还没稳定形成可判断是否有效的样本。"
         },
         {
           "level": "mid",
-          "title": "继续观测项与推进项同时堆高",
-          "detail": "当前继续观测项已形成一整列，动态竞价、选品闭环 agent、竞价覆盖刷新等关键实验仍在推进中，容易出现结论输出滞后。"
+          "title": "只剩 1 个完整工作日，33 项在途任务仍偏高",
+          "detail": "当前待办 12、进行中 21，只剩 1 个完整工作日；如果不先收口在途任务，预测缺口仍有 26.4 项。"
         }
       ],
       "actions": [
         {
           "when": "now",
-          "title": "先收口 18 个进行中任务",
-          "detail": "优先推进 21748、21242、21033、21792 等已开工任务形成已完成，先把任务闭环率从 60.0% 继续抬升。"
+          "title": "先收口 21 个进行中任务",
+          "detail": "优先推进 21748、21751、21858、21033 等已开工任务形成已完成，先把任务闭环率从 64.1% 继续抬升。"
         },
         {
           "when": "now",
           "title": "把关键实验尽快推到验证位",
-          "detail": "优先让新品承接迭代、动态竞价、选品闭环广告调整 agent、产品维度否定、竞价覆盖刷新形成可验证结果，先点亮验证中列。"
+          "detail": "优先让动态竞价-v7、选品闭环广告调整 agent、竞价覆盖刷新等关键实验形成可验证结果，先点亮验证中列。"
         },
         {
           "when": "next",
           "title": "继续观测项同步补结论并回填 OKR",
-          "detail": "17495、17494、17493、17489、17487、17485、17483、17482 等继续观测项要同步补齐结果归档；本次 OKR 以 2026-12-09 10:14 文档快照刷新展示。"
+          "detail": "17490、17491、17492、17495、17494、17493、17489、17487、17485、17483、17482 等继续观测项要同步补齐结果归档；本次 OKR 以 2026-12-10 10:08 文档状态刷新展示。"
         }
       ]
     },
     "okr": {
       "docTitle": "GST4 Sprint评审模板-11-12月",
       "sheet": "OKR",
-      "snapshot": "2026-12-09 10:14",
-      "note": "2026-12-09 已再次确认文档最近编辑时间为今天 10:14；本次按今天快照刷新展示与布局。O6、O7 已补入，仍有未完整抽取字段保留待补标记，不把缺口硬算成整体预测。",
+      "snapshot": "2026-12-10 10:08",
+      "note": "2026-12-10 已确认文档最近编辑时间为今天 10:08；由于无障碍文本流仍未完整返回全量 KR 字段，本页沿用上次可核实数值并按今天文档状态刷新展示，不把缺口硬算成整体预测。",
       "forecast": "数据不足，无法预估",
       "objectives": [
         {
@@ -3068,15 +3103,17 @@
     }
 
     function objectiveGridSpan(index, total, objective) {
+      if (total >= 7) {
+        if (objective.id === "O3" && objective.krs.length >= 7) return 12;
+        if (objective.id === "O7" && objective.krs.length >= 4) return 6;
+        if (objective.krs.length >= 6) return 6;
+        if (objective.krs.length <= 2) return 3;
+        return 4;
+      }
       if (objective.span >= 12) return 12;
       if (total === 5) {
         if (objective.krs.length >= 6) return 12;
         return 6;
-      }
-      if (total >= 7) {
-        if (objective.krs.length >= 7) return 12;
-        if (objective.krs.length >= 5 || objective.span >= 6) return 6;
-        return 4;
       }
       return objective.span >= 6 ? 6 : 4;
     }
@@ -3095,6 +3132,7 @@
     function objectiveDensity(index, total, objective) {
       const span = objectiveGridSpan(index, total, objective);
       const longTitle = objective.title.replace(/\s+/g, "").length >= 16;
+      if (objective.id === "O3" && objective.krs.length >= 7) return "dense";
       if (objective.krs.length >= 7) return "ultra";
       if (total >= 7 && span >= 12) return "dense";
       if (total >= 7 && (objective.krs.length >= 3 || longTitle)) return "dense";
@@ -3339,7 +3377,7 @@
       ];
 
       return `
-        <section class="page okr-page" data-fit="base">
+        <section class="page overview-page" data-fit="base">
           <div class="page-inner">
           <div class="page-head">
             <div>
@@ -3471,7 +3509,7 @@
         const cols = objectiveGridCols(index, objectiveViews.length, objective);
         const density = objectiveDensity(index, objectiveViews.length, objective);
         return `
-          <div class="card objective-detail-card" data-span="${span}" data-density="${density}">
+          <div class="card objective-detail-card" data-span="${span}" data-density="${density}" data-objective-id="${escapeAttr(objective.id)}">
             <div class="objective-detail-head">
               <div class="objective-detail-copy">
                 <div class="objective-id">${objective.id}</div>
@@ -3771,14 +3809,16 @@
     }
 
     function fitOkrLayout() {
-      const okrPage = document.querySelector(".okr-page");
-      if (!okrPage) return;
+      const okrPages = Array.from(document.querySelectorAll(".page.okr-page"));
+      if (!okrPages.length) return;
       const fitLevels = ["base", "tight", "ultra", "micro"];
-      for (const fit of fitLevels) {
-        okrPage.dataset.fit = fit;
-        void okrPage.offsetHeight;
-        if (okrOverflowScore(okrPage) <= 1) break;
-      }
+      okrPages.forEach((okrPage) => {
+        for (const fit of fitLevels) {
+          okrPage.dataset.fit = fit;
+          void okrPage.offsetHeight;
+          if (okrOverflowScore(okrPage) <= 1) break;
+        }
+      });
     }
 
     function deliveryOverflowScore(page) {
