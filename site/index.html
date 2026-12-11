@@ -1525,7 +1525,7 @@
     .objective-detail-card[data-span="12"] { grid-column: 1 / -1; }
 
     .objective-detail-card[data-objective-id="O3"] {
-      min-height: 236px;
+      min-height: 0;
     }
 
     .objective-detail-head {
@@ -2040,7 +2040,7 @@
     }
 
     .objective-detail-card[data-objective-id="O3"] .objective-kr-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 3px;
     }
 
@@ -2058,9 +2058,18 @@
       -webkit-line-clamp: 2;
     }
 
+    .objective-detail-card[data-objective-id="O3"] .okr-note-line {
+      display: none;
+    }
+
     .okr-page[data-fit="ultra"] .objective-detail-card[data-objective-id="O3"],
     .okr-page[data-fit="micro"] .objective-detail-card[data-objective-id="O3"] {
       min-height: 0;
+    }
+
+    .okr-page[data-fit="ultra"] .objective-detail-card[data-objective-id="O3"] .objective-kr-grid,
+    .okr-page[data-fit="micro"] .objective-detail-card[data-objective-id="O3"] .objective-kr-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .okr-page[data-fit="micro"] .objective-detail-card[data-objective-id="O3"] .objective-kr-grid {
@@ -2512,7 +2521,7 @@
           </div>
           <div class="meta">
             <div id="rangeChip" class="chip">北京时间 11月30日 - 12月11日</div>
-            <div id="workdaysChip" class="chip">工作日剩余 7 天</div>
+            <div id="workdaysChip" class="chip">工作日剩余 0 天</div>
             <div class="chip">当前页 <span id="pageLabel" class="mono">1 / 4</span></div>
           </div>
           <div class="controls">
@@ -2539,8 +2548,8 @@
             </div>
           </div>
           <div class="footer-right">
-            <span id="snapshotLabel">LG 快照：2026-12-10 10:32</span>
-            <span id="okrSnapshotLabel">OKR 快照：2026-12-10 10:08</span>
+            <span id="snapshotLabel">LG 快照：2026-12-11 10:13</span>
+            <span id="okrSnapshotLabel">OKR 快照：2026-12-11 10:13</span>
           </div>
         </div>
       </div>
@@ -2555,39 +2564,39 @@
       "name": "2-Sprint3",
       "status": "进行中",
       "range": "11月30日 - 12月11日",
-      "snapshot": "2026-12-10 10:32",
-      "remainingWorkdays": 1,
-      "elapsedWorkdays": 9,
+      "snapshot": "2026-12-11 10:13",
+      "remainingWorkdays": 0,
+      "elapsedWorkdays": 10,
       "totalWorkdays": 10,
       "taskCounts": {
-        "todo": 12,
-        "doing": 21,
-        "done": 59
+        "todo": 11,
+        "doing": 19,
+        "done": 69
       },
       "experimentCounts": {
-        "todo": 7,
-        "doing": 12,
+        "todo": 6,
+        "doing": 9,
         "verifying": 0,
-        "done": 5
+        "done": 10
       },
       "taskRate": {
-        "done": 59,
-        "total": 92,
-        "percent": 64.1
+        "done": 69,
+        "total": 99,
+        "percent": 69.7
       },
       "experimentRate": {
-        "done": 5,
-        "total": 24,
-        "percent": 20.8
+        "done": 10,
+        "total": 25,
+        "percent": 40.0
       },
       "forecast": {
-        "speedPerWorkday": 6.6,
-        "taskDoneForecast": 65.6,
-        "taskForecastPercent": 71.3,
+        "speedPerWorkday": 6.9,
+        "taskDoneForecast": 69,
+        "taskForecastPercent": 69.7,
         "status": "无法达成",
-        "basis": "按任务完成数估算：截至 2026-12-10 已完成 59 项 / 9 个工作日，之后剩余 1 个完整工作日，假设速度和范围不变"
+        "basis": "按任务完成数估算：截至 2026-12-11 已完成 69 项 / 10 个工作日，之后剩余 0 个完整工作日，假设速度和范围不变"
       },
-      "headline": "任务闭环率今天已到 64.1%，但当前任务范围也扩大到 92 项；按北京时间 2026-12-10 的工作日进度推算，Sprint 截止约完成 65.6 / 92，仅到 71.3%。实验验证位仍为 0，虽然实验已完成 5 张，但主线仍是先压缩 33 项在途任务，并尽快把关键实验推进到可验证。",
+      "headline": "任务闭环率今天已到 69.7%，但当前任务范围也扩大到 99 项；按北京时间 2026-12-11 的工作日进度推算，Sprint 截止约完成 69 / 99，仅到 69.7%。实验验证位仍为 0，虽然实验已完成 10 张，但主线仍是补齐关键实验结论并压降 30 项未闭环任务。",
       "experiments": {
         "todo": [
           {
@@ -2745,43 +2754,43 @@
       "risks": [
         {
           "level": "high",
-          "title": "任务速度仍低于当前范围要求",
-          "detail": "截至 2026-12-10 已完成 59 / 92，按 9 个工作日速度外推，Sprint 截止仅约 65.6 / 92，预估完成 71.3%，当前已经落到“无法达成”区间。"
+          "title": "任务闭环仍追不上当前范围",
+          "detail": "截至 2026-12-11 已完成 69 / 99，Sprint 当天已无剩余完整工作日；按当前口径回看，截止也只能停在 69 / 99，预估完成 69.7%，仍在“无法达成”区间。"
         },
         {
           "level": "high",
-          "title": "实验闭环仍未进入验证位",
-          "detail": "实验卡未开始 7、进行中 12、验证中 0、已完成 5，验证位仍为空，说明虽然已有实验结项，但中间验证链路还没稳定形成可判断是否有效的样本。"
+          "title": "实验验证位仍为空",
+          "detail": "实验卡未开始 6、进行中 9、验证中 0、已完成 10；虽然完成数提升了，但验证位仍为空，说明关键实验还没有稳定形成“可判断是否有效”的中间样本。"
         },
         {
           "level": "mid",
-          "title": "只剩 1 个完整工作日，33 项在途任务仍偏高",
-          "detail": "当前待办 12、进行中 21，只剩 1 个完整工作日；如果不先收口在途任务，预测缺口仍有 26.4 项。"
+          "title": "30 项未闭环任务仍偏高",
+          "detail": "当前待办 11、进行中 19，合计仍有 30 项未闭环任务；在剩余完整工作日为 0 的情况下，本轮已经没有再靠自然推进追回缺口的空间。"
         }
       ],
       "actions": [
         {
           "when": "now",
-          "title": "先收口 21 个进行中任务",
-          "detail": "优先推进 21748、21751、21858、21033 等已开工任务形成已完成，先把任务闭环率从 64.1% 继续抬升。"
+          "title": "先把 19 个进行中任务做结论和关单",
+          "detail": "优先推进 21748、21751、21858、21033 等已开工任务形成已完成，不再让主线任务继续停留在“进行中”消耗结项窗口。"
         },
         {
           "when": "now",
-          "title": "把关键实验尽快推到验证位",
-          "detail": "优先让动态竞价-v7、选品闭环广告调整 agent、竞价覆盖刷新等关键实验形成可验证结果，先点亮验证中列。"
+          "title": "把关键实验补到可验证或可归档结论",
+          "detail": "优先让动态竞价-v7、选品闭环广告调整 agent、竞价覆盖刷新等关键实验补齐验证结论；当天若无法形成验证样本，也要明确归档口径和后续责任人。"
         },
         {
           "when": "next",
           "title": "继续观测项同步补结论并回填 OKR",
-          "detail": "17490、17491、17492、17495、17494、17493、17489、17487、17485、17483、17482 等继续观测项要同步补齐结果归档；本次 OKR 以 2026-12-10 10:08 文档状态刷新展示。"
+          "detail": "17490、17491、17492、17495、17494、17493、17489、17487、17485、17483、17482 等继续观测项要同步补齐结果归档；本次 OKR 以 2026-12-11 10:13 文档状态刷新展示。"
         }
       ]
     },
     "okr": {
       "docTitle": "GST4 Sprint评审模板-11-12月",
       "sheet": "OKR",
-      "snapshot": "2026-12-10 10:08",
-      "note": "2026-12-10 已确认文档最近编辑时间为今天 10:08；由于无障碍文本流仍未完整返回全量 KR 字段，本页沿用上次可核实数值并按今天文档状态刷新展示，不把缺口硬算成整体预测。",
+      "snapshot": "2026-12-11 10:13",
+      "note": "2026-12-11 已确认文档最近编辑时间为今天 10:13；由于隐藏文本流仍未完整返回全量 KR 字段，本页继续沿用上次可信 O/KR 文本与数值，并按今天文档状态刷新展示，不把缺口硬算成整体预测。",
       "forecast": "数据不足，无法预估",
       "objectives": [
         {
@@ -3120,6 +3129,7 @@
 
     function objectiveGridCols(index, total, objective) {
       const span = objectiveGridSpan(index, total, objective);
+      if (objective.id === "O3" && span >= 12 && objective.krs.length >= 7) return 4;
       if (span >= 12 && objective.krs.length >= 9) return 4;
       if (span >= 12 && objective.krs.length >= 7) return 3;
       if (span >= 12 && objective.krs.length >= 6) return 3;
@@ -3805,7 +3815,14 @@
       const pageOverflow = Math.max(0, inner.scrollHeight - inner.clientHeight);
       const wallOverflow = Math.max(0, wall.scrollHeight - wall.clientHeight);
       const clippedCard = Array.from(wall.querySelectorAll(".objective-detail-card")).some((card) => card.scrollHeight - card.clientHeight > 1);
-      return Math.max(pageOverflow, wallOverflow, clippedCard ? 2 : 0);
+      const clippedKr = Array.from(wall.querySelectorAll(".objective-detail-card")).some((card) => {
+        const cardRect = card.getBoundingClientRect();
+        return Array.from(card.querySelectorAll(".kr-detail")).some((kr) => {
+          const krRect = kr.getBoundingClientRect();
+          return krRect.bottom > cardRect.bottom + 0.5 || krRect.right > cardRect.right + 0.5;
+        });
+      });
+      return Math.max(pageOverflow, wallOverflow, clippedCard ? 2 : 0, clippedKr ? 2 : 0);
     }
 
     function fitOkrLayout() {
