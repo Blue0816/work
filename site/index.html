@@ -2411,6 +2411,100 @@
       font-size: 9px;
     }
 
+    .delivery-page[data-fit="micro"] .page-head {
+      gap: 5px;
+    }
+
+    .delivery-page[data-fit="micro"] .page-title {
+      font-size: clamp(19px, 1.7vw, 25px);
+      line-height: 1;
+    }
+
+    .delivery-page[data-fit="micro"] .page-subtitle,
+    .delivery-page[data-fit="micro"] .page-stamp {
+      font-size: 9px;
+      line-height: 1.1;
+    }
+
+    .delivery-page[data-fit="micro"] .page-stamp {
+      max-width: 196px;
+      flex-basis: 196px;
+    }
+
+    .delivery-page[data-fit="micro"] .delivery-page-grid,
+    .delivery-page[data-fit="micro"] .delivery-summary-strip,
+    .delivery-page[data-fit="micro"] .delivery-board {
+      gap: 5px;
+    }
+
+    .delivery-page[data-fit="micro"] .delivery-summary-card {
+      min-height: 70px;
+      padding: 7px;
+      gap: 3px;
+    }
+
+    .delivery-page[data-fit="micro"] .delivery-summary-value {
+      font-size: clamp(24px, 2.6vw, 34px);
+    }
+
+    .delivery-page[data-fit="micro"] .stage-title,
+    .delivery-page[data-fit="micro"] .section-label {
+      font-size: 9px;
+      line-height: 1.02;
+    }
+
+    .delivery-page[data-fit="micro"] .stage-note {
+      font-size: 8px;
+      line-height: 1.06;
+    }
+
+    .delivery-page[data-fit="micro"] .delivery-lane {
+      padding: 7px;
+      gap: 5px;
+    }
+
+    .delivery-page[data-fit="micro"] .delivery-lane-title {
+      font-size: 13px;
+      line-height: 1.02;
+    }
+
+    .delivery-page[data-fit="micro"] .delivery-lane-badge {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 11px;
+    }
+
+    .delivery-page[data-fit="micro"] .delivery-lane-list {
+      gap: 3px;
+    }
+
+    .delivery-page[data-fit="micro"] .delivery-card-row,
+    .delivery-page[data-fit="micro"] .delivery-lane[data-layout="grid-2"] .delivery-card-row,
+    .delivery-page[data-fit="micro"] .delivery-lane[data-layout="grid-2-compact"] .delivery-card-row {
+      padding: 4px 5px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+
+    .delivery-page[data-fit="micro"] .delivery-card-title {
+      font-size: 9px;
+      line-height: 1.06;
+    }
+
+    .delivery-page[data-fit="micro"] .delivery-card-owner,
+    .delivery-page[data-fit="micro"] .delivery-card-id,
+    .delivery-page[data-fit="micro"] .delivery-card-tasks {
+      font-size: 7.5px;
+      line-height: 1.02;
+    }
+
+    .delivery-page[data-fit="micro"] .tone-pill {
+      min-height: 16px;
+      padding: 0 5px;
+      font-size: 8px;
+    }
+
     .forecast-page-grid {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       grid-template-rows: minmax(0, 1.08fr) minmax(0, 1fr);
@@ -2518,7 +2612,7 @@
             <div class="brand-mark">GST4</div>
             <div class="brand-copy">
               <div class="eyebrow">FBA价值流 · Sprint / OKR Carousel</div>
-              <div id="teamTitle" class="title">FBA-GST4 · 2-Sprint3</div>
+              <div id="teamTitle" class="title">FBA-GST4 · 2-Sprint4</div>
             </div>
           </div>
           <div class="meta">
@@ -2550,8 +2644,8 @@
             </div>
           </div>
           <div class="footer-right">
-            <span id="snapshotLabel">LG 快照：2026-12-15 10:16</span>
-            <span id="okrSnapshotLabel">OKR 快照：2026-12-15 10:16</span>
+            <span id="snapshotLabel">LG 快照：2026-12-18 10:16</span>
+            <span id="okrSnapshotLabel">OKR 快照：2026-12-15 10:16（沿用）</span>
           </div>
         </div>
       </div>
@@ -2566,70 +2660,46 @@
       "name": "2-Sprint4",
       "status": "进行中",
       "range": "12月14日 - 12月25日",
-      "snapshot": "2026-12-15 10:16",
-      "remainingWorkdays": 8,
-      "elapsedWorkdays": 2,
+      "snapshot": "2026-12-18 10:16",
+      "remainingWorkdays": 5,
+      "elapsedWorkdays": 5,
       "totalWorkdays": 10,
       "taskCounts": {
-        "todo": 20,
-        "doing": 5,
-        "done": 2
+        "todo": 14,
+        "doing": 14,
+        "done": 37
       },
       "experimentCounts": {
-        "todo": 5,
-        "doing": 5,
+        "todo": 1,
+        "doing": 10,
         "verifying": 0,
         "done": 0
       },
       "taskRate": {
-        "done": 2,
-        "total": 27,
-        "percent": 7.4
+        "done": 37,
+        "total": 65,
+        "percent": 56.9
       },
       "experimentRate": {
         "done": 0,
-        "total": 10,
+        "total": 11,
         "percent": 0.0
       },
       "forecast": {
-        "speedPerWorkday": 1.0,
-        "taskDoneForecast": 10.0,
-        "taskForecastPercent": 37.0,
-        "status": "无法达成",
-        "basis": "按任务完成数估算：截至 2026-12-15 已完成 2 项 / 2 个工作日，之后剩余 8 个完整工作日，假设速度和范围不变"
+        "speedPerWorkday": 7.4,
+        "taskDoneForecast": 65.0,
+        "taskForecastPercent": 100.0,
+        "status": "正常",
+        "basis": "按任务完成数估算：截至 2026-12-18 已完成 37 项 / 5 个工作日，线性速度约 7.4 项 / 工作日；若当前范围 65 项不再扩大，原始外推约 74.0 项，按当前范围上限折算为 65.0 / 65"
       },
-      "headline": "2-Sprint4 进入第 2 个工作日，当前任务闭环率 7.4%（2/27），实验闭环率 0.0%（0/10）；10 张实验里已有 5 张进入推进中，但验证与完成仍未打开。按北京时间 2026-12-15 的任务速度外推，Sprint 截止预计完成 10 / 27，当前主线是把在途任务尽快转成已完成，并让实验首次进入验证位。",
+      "headline": "2-Sprint4 已进入第 5 个工作日，当前任务闭环率 56.9%（37/65），实验闭环率仍为 0.0%（0/11）；任务吞吐明显提速，但 11 张实验还没有任何一张进入验证或完成位。按北京时间 2026-12-18 的任务速度外推，在当前范围不继续扩大的前提下，任务层面可覆盖现有范围，当前主线已经从提速切到补验证与结论沉淀。",
       "experiments": {
         "todo": [
           {
             "id": "22199",
             "title": "AI广告多模型串联",
             "owner": "智强 / 亚柔",
-            "tasks": "子任务 2 项待办：#22944 端到端脚本串联、#22948 线下小批量测试。"
-          },
-          {
-            "id": "22203",
-            "title": "广告选品模型-v4",
-            "owner": "智强 / 亚柔",
-            "tasks": "当前位于实验卡列；当前视图未展开子任务。"
-          },
-          {
-            "id": "22207",
-            "title": "广告选词开源节流agent-v2",
-            "owner": "智强 / 振辉",
-            "tasks": "子任务 3 项待办：优化提示词、修复 SQL 时间范围、切换 Orchestrator-Workers 架构。"
-          },
-          {
-            "id": "22209",
-            "title": "广告低占比拉伸",
-            "owner": "文莉",
-            "tasks": "当前位于实验卡列；当前视图未展开子任务。"
-          },
-          {
-            "id": "23182",
-            "title": "销售listing优化动作承接V2",
-            "owner": "雯婧",
-            "tasks": "12月14日晚新建并转为实验卡，当前位于实验卡列；子任务未展开。"
+            "tasks": "2 项任务待办：#22944 端到端脚本串联、#22948 线下小批量测试。"
           }
         ],
         "doing": [
@@ -2637,92 +2707,124 @@
             "id": "22198",
             "title": "五单维持-V2",
             "owner": "雯婧 / 振辉",
-            "tasks": "子任务 5 项均在任务-待办：1.1 探索分层、1.2 广告情况探索、2.1 承接方案、2.2 listing 撬动、3 脚本编写与方案实施。"
+            "tasks": "任务待办 2、进行中 4；推进重心集中在 #22918、#22919、#22920、#23384 四项在途。"
           },
           {
             "id": "22200",
             "title": "新品节日广告节奏调配",
             "owner": "姝璇",
-            "tasks": "1 项任务进行中（搭建节日产品开源节流的常规策略规则），4 项任务待办。"
+            "tasks": "已形成 4 项已完成任务；当前实验卡仍停在推进位，结果还没沉淀成验证结论。"
           },
           {
             "id": "22202",
             "title": "B0自动广告同类唤醒",
             "owner": "泽玲 / 姝璇",
-            "tasks": "检查项 0/4；4 项子任务均在任务-待办，尚未打开验证链路。"
+            "tasks": "检查项 0/4；3 项任务待办、1 项进行中、1 项已完成，仍缺验证位。"
+          },
+          {
+            "id": "22203",
+            "title": "广告选品模型-v4",
+            "owner": "智强 / 亚柔",
+            "tasks": "已有 1 项任务完成：#23195 选品模型了解与小样本训练验证；实验卡仍未进入验证。"
+          },
+          {
+            "id": "22207",
+            "title": "广告选词开源节流agent-v2",
+            "owner": "智强 / 振辉",
+            "tasks": "1 项任务进行中、5 项已完成，推进最深，但实验卡还停留在进行中。"
+          },
+          {
+            "id": "22209",
+            "title": "广告低占比拉伸",
+            "owner": "文莉",
+            "tasks": "3 项任务待办、1 项进行中；检查项 0/4，当前仍在方案与脚本推进阶段。"
           },
           {
             "id": "22210",
             "title": "企业购新品➕节日覆盖",
             "owner": "蔚诺 / 泽玲",
-            "tasks": "1 项任务进行中：#22925 2.新品全铺增投。"
+            "tasks": "1 项任务待办、4 项已完成；任务已形成样本，但实验结论仍未沉淀。"
           },
           {
             "id": "22211",
             "title": "圣诞节高潜力+高库存广告开源",
             "owner": "泽玲 / 雯婧 / 蔚诺 / 文莉 / 姝璇 / 亚柔",
-            "tasks": "2 项任务待办、3 项任务进行中、2 项任务已完成；当前最接近形成实验闭环。"
+            "tasks": "1 项任务待办、6 项进行中、18 项已完成，是当前任务吞吐最高的一条实验主线。"
+          },
+          {
+            "id": "23182",
+            "title": "销售listing优化动作承接V2",
+            "owner": "雯婧",
+            "tasks": "2 项任务待办、1 项进行中、1 项已完成；当前还在承接方案与归因前置阶段。"
+          },
+          {
+            "id": "23681",
+            "title": "受众广告位（列中异常项）",
+            "owner": "亚柔",
+            "tasks": "当前位于“实验卡-进行中”列，但卡片类型显示为任务，未匹配到独立实验泳道，先按异常占位保留展示。"
           }
         ],
         "watching": []
       },
       "taskHighlights": {
         "todo": [
-          "任务待办当前为 20，积压主要集中在 #22198、#22200、#22202、#22207、#22211 五条实验泳道",
-          "#22198 五单维持-V2：5 项子任务仍全部待办",
-          "#22202 B0自动广告同类唤醒：检查项 0/4，4 项子任务待办",
-          "#22199 AI广告多模型串联：端到端脚本与线下小批量测试都还没启动"
+          "任务待办当前为 14，积压主要落在 #22202、#22209、#23182，以及 #22199 的端到端脚本串联。",
+          "#22202 B0自动广告同类唤醒：3 项待办、检查项 0/4，离验证结论还远。",
+          "#23182 销售listing优化动作承接V2：2 项待办，运营动作归因前置链路还没收口。",
+          "#22199 AI广告多模型串联：#22944、#22948 两项都未启动，仍停在未开始实验位。"
         ],
         "doing": [
-          "任务进行中当前为 5，分散在 #22200、#22210、#22211 三条实验泳道",
-          "#22211 圣诞节高潜力+高库存广告开源：3 项在途、2 项已完成，是当前最接近闭环的主线",
-          "#22200 新品节日广告节奏调配：常规策略规则已在推进，但其余 4 项还没接续"
+          "任务进行中当前为 14，其中 #22211 独占 6 项、#22198 占 4 项，是当前吞吐主轴。",
+          "#22198 五单维持-V2：4 项进行中，适合优先转已完成来抬高实验结论密度。",
+          "#22211 圣诞节高潜力+高库存广告开源：6 项在途、18 项已完成，下一步要从任务产出切到实验结论。",
+          "#22207 广告选词开源节流agent-v2：只剩 1 项进行中，是最接近形成完整闭环的实验之一。"
         ],
         "done": [
-          "任务已完成当前为 2，均来自 #22211 泳道，闭环样本仍偏少",
-          "实验验证中和实验已完成仍为 0，说明任务完成还没传导到实验闭环"
+          "任务已完成当前为 37，但实验验证中和实验已完成仍为 0，说明任务产出还没传导成实验闭环。",
+          "#22211 单条实验已沉淀 18 项完成任务，是当前最大的已完成样本来源。",
+          "#22200、#22210、#22207 也分别形成 4、4、5 项已完成，但都还停留在实验进行中。"
         ]
       },
       "risks": [
         {
           "level": "high",
-          "title": "任务积压仍大于当前推进速度",
-          "detail": "截至 2026-12-15 10:16，任务待办 20、进行中 5、已完成 2；按当前 1.0 项 / 工作日速度外推，Sprint 截止预计只能完成 10 / 27。"
+          "title": "实验闭环仍未启动",
+          "detail": "截至 2026-12-18 10:16，实验卡未开始 1、进行中 10、验证中 0、已完成 0；11 张实验没有一张进入验证位，任务产出尚未沉淀成可判断的实验结果。"
         },
         {
           "level": "high",
-          "title": "实验推进打开了，但验证闭环仍为 0",
-          "detail": "实验卡未开始 5、进行中 5、验证中 0、已完成 0；说明团队已经把一半实验推入执行，但验证与沉淀还没形成第一个样本。"
+          "title": "在途任务仍然集中",
+          "detail": "任务待办 14、进行中 14、已完成 37；虽然线性速度已升至 7.4 项 / 工作日，但在途 28 项仍集中在 #22198、#22211、#23182 等泳道，若不能继续收口，实验结论会继续滞后于任务完成。"
         },
         {
           "level": "mid",
-          "title": "推进任务集中在少数泳道",
-          "detail": "当前 5 项在途任务主要集中在 #22211、#22200、#22210；如果这些泳道不能持续关单，其他实验卡会继续停在待办位，整体吞吐难提升。"
+          "title": "看板存在 1 张异常占位卡",
+          "detail": "卡片 #23681 当前位于“实验卡-进行中”列但类型显示为任务，未匹配到独立实验泳道；本版已按异常占位保留展示，不对其归属做主观判断。"
         }
       ],
       "actions": [
         {
           "when": "now",
-          "title": "先把 5 项在途任务转成更多已完成",
-          "detail": "优先收口 #22211 的 3 项进行中任务，并同步推进 #22200 的常规策略规则与 #22210 的新品全铺增投，把当前速度从 1 项 / 工作日继续抬高。"
+          "title": "把高完成样本转成实验验证",
+          "detail": "优先从 #22211、#22207、#22210、#22200 四条已完成样本较多的实验里补验证动作，让实验位先从 0 打开。"
         },
         {
           "when": "now",
-          "title": "让实验开始进入验证链路",
-          "detail": "从 #22198、#22202 这两条多子任务泳道中至少拉出首个可验证动作，避免实验长期停在“推进中但无验证”的状态。"
+          "title": "继续收口两条高在途主线",
+          "detail": "盯住 #22198 的 4 项进行中任务和 #22211 的 6 项进行中任务，优先清理能在本轮内关单的项目，避免任务继续堆在进行中。"
         },
         {
           "when": "next",
-          "title": "补齐 Sprint4 的结构化 OKR 回填",
-          "detail": "本次已确认文档仍可访问，但全量 KR 正文未稳定返回；业务推进时同步在 Sprint4 表补齐结果与阈值，避免轮播继续沿用旧的可信快照。"
+          "title": "处理异常卡位并补 OKR 实时回填",
+          "detail": "核实 #23681 的归属泳道，同时在 DingTalk / Sprint4 Sheet 恢复可复用登录后补采最新 KR 文本与阈值，替换当前沿用的 2026-12-15 可信快照。"
         }
       ]
     },
     "okr": {
       "docTitle": "GST4 Sprint评审模板-11-12月",
       "sheet": "Sprint4",
-      "snapshot": "2026-12-15 10:16",
-      "note": "2026-12-15 10:16 已确认文档《GST4 Sprint评审模板-11-12月》可访问，且仍包含 OKR / Sprint4 工作表，页面显示上次编辑为今天10:13；由于当前钉钉表格正文仍未稳定返回可复制的全量 KR 原文，本页继续沿用上一版已核实 O/KR 原文与阈值，仅刷新访问快照并明确标注为沿用可信快照。",
+      "snapshot": "2026-12-15 10:16（沿用）",
+      "note": "2026-12-18 10:16 尝试读取 Sprint4 失败，当前继续沿用 2026-12-15 10:16 已核实快照；本页不重算整体 OKR 预测。",
       "forecast": "数据不足，无法预估",
       "objectives": [
         {
@@ -3269,8 +3371,11 @@
       const innerW = w - pad.left - pad.right;
       const innerH = h - pad.top - pad.bottom;
       const maxY = Math.max(total, forecast, 1);
+      const labelOverlap = Math.abs(total - forecast) < Math.max(1, maxY * 0.03);
       const x = (index) => pad.left + (innerW / (points.length - 1)) * index;
       const y = (value) => pad.top + innerH - (value / maxY) * innerH;
+      const targetLabelY = labelOverlap ? Math.max(16, y(total) - 10) : y(total) + 4;
+      const forecastLabelY = labelOverlap ? Math.min(h - 12, y(forecast) + 18) : y(forecast) + 4;
 
       const line = (key) => points
         .filter((p) => p[key] !== null)
@@ -3297,8 +3402,8 @@
           <path d="${line("forecast")}" fill="none" stroke="#ffbf5f" stroke-width="4" stroke-linecap="round" />
           ${points.map((p, i) => p.actual !== null ? `<circle cx="${x(i)}" cy="${y(p.actual)}" r="5" fill="#4de0a8" />` : "").join("")}
           ${points.map((p, i) => p.forecast !== null ? `<circle cx="${x(i)}" cy="${y(p.forecast)}" r="4" fill="#ffbf5f" />` : "").join("")}
-          <text x="${x(2) + 10}" y="${y(total) + 4}" fill="#7ad2ff" font-size="13" font-weight="700">目标 ${total}</text>
-          <text x="${x(2) + 10}" y="${y(forecast) + 4}" fill="#ffd084" font-size="13" font-weight="700">预测 ${forecast.toFixed(1)}</text>
+          <text x="${x(2) + 10}" y="${targetLabelY}" fill="#7ad2ff" font-size="13" font-weight="700">目标 ${total}</text>
+          <text x="${x(2) + 10}" y="${forecastLabelY}" fill="#ffd084" font-size="13" font-weight="700">预测 ${forecast.toFixed(1)}</text>
           <text x="${x(1) + 10}" y="${y(task.done) - 10}" fill="#83efc0" font-size="13" font-weight="700">实际 ${task.done}</text>
         </svg>
       `;
@@ -3311,6 +3416,9 @@
       const remainingTasks = sprint.taskCounts.todo + sprint.taskCounts.doing;
       const experimentOpen = sprint.experimentCounts.todo + sprint.experimentCounts.doing + sprint.experimentCounts.verifying;
       const gap = Math.max(0, totalTasks - sprint.forecast.taskDoneForecast);
+      const trendCaption = gap > 0
+        ? `按当前任务速度，Sprint 截止只会完成 ${sprint.forecast.taskDoneForecast.toFixed(1)} / ${totalTasks}，与当前范围仍差 ${gap.toFixed(1)} 项，首屏主结论仍是“趋势偏低，必须先收口在途任务”。`
+        : `按当前任务速度，在当前范围不再扩大的前提下，Sprint 截止可覆盖现有 ${totalTasks} 项任务范围；首屏主结论已经从“任务不够快”切到“实验验证还没打开”。`;
       const kpis = [
         { label: "任务完成", value: `${sprint.taskCounts.done} / ${totalTasks}`, note: `当前闭环率 ${sprint.taskRate.percent.toFixed(1)}%` },
         { label: "剩余任务", value: String(remainingTasks), note: "待办 + 进行中，决定交付压力" },
@@ -3347,10 +3455,10 @@
                 <div class="trend-summary">
                   <div class="trend-status-row">
                     ${renderPill(taskTone.label, taskTone.tone)}
-                    ${renderPill(`截止预测 ${sprint.forecast.taskDoneForecast.toFixed(1)} / ${totalTasks}`, "warn")}
+                    ${renderPill(`截止预测 ${sprint.forecast.taskDoneForecast.toFixed(1)} / ${totalTasks}`, taskTone.tone)}
                   </div>
                   <div class="trend-callout mono">${sprint.forecast.taskForecastPercent.toFixed(1)}%</div>
-                  <div class="trend-caption">按当前任务速度，Sprint 截止只会完成 <strong>${sprint.forecast.taskDoneForecast.toFixed(1)}</strong> / <strong>${totalTasks}</strong>，与当前范围仍差 <strong>${gap.toFixed(1)}</strong> 项，首屏主结论仍是“趋势偏低，必须先收口在途任务”。</div>
+                  <div class="trend-caption">${trendCaption}</div>
                   <div class="trend-subnote">${escapeHtml(sprint.forecast.basis)}。大屏优先看趋势偏离、完成差距和当前速度，不让说明性小字抢主视觉。</div>
                 </div>
                 <div class="metric-quad">
@@ -3631,6 +3739,9 @@
       const { sprint } = state.data;
       const totalTasks = sprint.taskRate.total;
       const gap = Math.max(0, totalTasks - sprint.forecast.taskDoneForecast);
+      const leadCaption = gap > 0
+        ? `按当前速度，Sprint 截止预测完成 ${sprint.forecast.taskDoneForecast.toFixed(1)} 项，只达到当前任务范围 ${totalTasks} 的 ${sprint.forecast.taskForecastPercent.toFixed(1)}%。如果不先提升任务闭环速度，截止差距仍有 ${gap.toFixed(1)} 项。`
+        : `按当前速度，在当前范围不再扩大的前提下，Sprint 截止可覆盖现有 ${totalTasks} 项任务范围；但 11 张实验仍全部未闭环，关键差距已经转到验证与结论沉淀。`;
 
       return `
         <section class="page">
@@ -3655,7 +3766,7 @@
                 </div>
                 ${renderPill(`${sprint.forecast.status} · ${sprint.forecast.taskForecastPercent.toFixed(1)}%`, statusTone(sprint.forecast.taskForecastPercent).tone)}
               </div>
-              <div class="forecast-lead-caption">按当前速度，Sprint 截止预测完成 ${sprint.forecast.taskDoneForecast.toFixed(1)} 项，只达到当前任务范围 ${totalTasks} 的 ${sprint.forecast.taskForecastPercent.toFixed(1)}%。如果不先提升任务闭环速度，截止差距仍有 ${gap.toFixed(1)} 项。</div>
+              <div class="forecast-lead-caption">${leadCaption}</div>
               <div class="forecast-lead-note">${escapeHtml(sprint.forecast.basis)}，并假设当前范围不再扩大。</div>
               <div class="compare-strip">
                 <div class="compare-row">
@@ -3786,7 +3897,7 @@
     function fitDeliveryLayout() {
       const deliveryPage = document.querySelector(".delivery-page");
       if (!deliveryPage) return;
-      const fitLevels = ["base", "tight", "ultra"];
+      const fitLevels = ["base", "tight", "ultra", "micro"];
       for (const fit of fitLevels) {
         deliveryPage.dataset.fit = fit;
         void deliveryPage.offsetHeight;
@@ -3819,7 +3930,8 @@
       previous.classList.remove(...transitionClasses);
       next.classList.remove(...transitionClasses, "active");
       next.classList.add(transitionClasses[state.transitionIndex]);
-      requestAnimationFrame(() => next.classList.add("active"));
+      void next.offsetWidth;
+      next.classList.add("active");
       window.setTimeout(() => next.classList.remove(...transitionClasses), 760);
 
       state.pageStartedAt = Date.now();
